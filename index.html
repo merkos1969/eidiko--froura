@@ -249,6 +249,97 @@ a{color:#99551f!important}
 .night-source-info{display:block;margin-top:7px;color:#62684c!important;font-size:12px;line-height:1.4;opacity:1!important}
 </style>
 
+
+<style id="tax-table-mobile-fix">
+/* Αναλυτικός φόρος: καθαρή, ευανάγνωστη διάταξη σε κινητά */
+#taxBreakdownPanel { min-width:0; overflow:hidden; }
+#taxBreakdownPanel .table-wrap {
+  width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden;
+  border-radius:12px; margin:12px 0 16px;
+  -webkit-overflow-scrolling:touch;
+}
+#taxBreakdownPanel #taxDetailTable {
+  width:100%; min-width:560px; table-layout:fixed;
+  border-collapse:separate; border-spacing:0;
+}
+#taxBreakdownPanel #taxDetailTable th,
+#taxBreakdownPanel #taxDetailTable td {
+  padding:12px 10px; white-space:normal; overflow-wrap:anywhere;
+  word-break:normal; line-height:1.35; font-size:14px;
+  text-align:right;
+}
+#taxBreakdownPanel #taxDetailTable th:first-child,
+#taxBreakdownPanel #taxDetailTable td:first-child { text-align:left; }
+#taxBreakdownPanel #taxDetailTable th:nth-child(1) { width:29%; }
+#taxBreakdownPanel #taxDetailTable th:nth-child(2) { width:25%; }
+#taxBreakdownPanel #taxDetailTable th:nth-child(3) { width:19%; }
+#taxBreakdownPanel #taxDetailTable th:nth-child(4) { width:27%; }
+@media (max-width:600px) {
+  #taxBreakdownPanel { padding:16px!important; }
+  #taxBreakdownPanel h2 { font-size:20px!important; line-height:1.3; }
+  #taxBreakdownPanel > p { font-size:13px!important; line-height:1.5; }
+  #taxBreakdownPanel .table-wrap {
+    overflow:visible; border:0; background:transparent; box-shadow:none;
+  }
+  #taxBreakdownPanel #taxDetailTable {
+    min-width:0; width:100%; display:block; border:0;
+  }
+  #taxBreakdownPanel #taxDetailTable thead { display:none; }
+  #taxBreakdownPanel #taxDetailTable tbody { display:grid; gap:9px; }
+  #taxBreakdownPanel #taxDetailTable tbody tr {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:0; border:1px solid #ded9c7; border-radius:11px;
+    overflow:hidden; background:#fffdf6;
+  }
+  #taxBreakdownPanel #taxDetailTable tbody td {
+    display:block; min-width:0; padding:9px 10px;
+    border:0; border-bottom:1px solid #eee9dc;
+    font-size:13px!important; line-height:1.35;
+    white-space:normal!important; overflow-wrap:anywhere;
+    word-break:normal!important; text-align:right!important;
+  }
+  #taxBreakdownPanel #taxDetailTable tbody td:first-child {
+    grid-column:1 / -1; text-align:left!important;
+    font-weight:800; color:#394b2b; background:#f0efdf;
+    font-size:14px!important;
+  }
+  #taxBreakdownPanel #taxDetailTable tbody td:nth-child(2)::before {
+    content:"Ποσό κλιμακίου"; display:block; color:#77745f;
+    font-size:11px; font-weight:700; text-align:left; margin-bottom:3px;
+  }
+  #taxBreakdownPanel #taxDetailTable tbody td:nth-child(3)::before {
+    content:"Συντελεστής"; display:block; color:#77745f;
+    font-size:11px; font-weight:700; text-align:left; margin-bottom:3px;
+  }
+  #taxBreakdownPanel #taxDetailTable tbody td:nth-child(4) {
+    grid-column:1 / -1; background:#f8f5e9; font-weight:800;
+  }
+  #taxBreakdownPanel #taxDetailTable tbody td:nth-child(4)::before {
+    content:"Φόρος κλιμακίου"; display:inline-block; color:#77745f;
+    font-size:11px; font-weight:700; margin-right:8px; float:left;
+  }
+  #taxBreakdownPanel #taxDetailTable tbody td[colspan="4"] {
+    grid-column:1 / -1; text-align:center!important;
+  }
+  #taxBreakdownPanel .line,
+  #taxBreakdownPanel .total { gap:8px; align-items:flex-start; }
+  #taxBreakdownPanel .line span,
+  #taxBreakdownPanel .total span { min-width:0; }
+  #taxBreakdownPanel .line b,
+  #taxBreakdownPanel .total b { white-space:nowrap; }
+}
+</style>
+
+
+<style id="net-salary-breakdown">
+.net-breakdown{display:grid;gap:0;margin-top:14px;border:1px solid #d6c48d;border-radius:17px;overflow:hidden;background:#fffdf4;box-shadow:0 5px 13px #27361712}
+.net-breakdown-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid #dedbc9;color:#3b402d;font-weight:650}
+.net-breakdown-row span{min-width:0;overflow-wrap:anywhere}
+.net-breakdown-row b{white-space:nowrap;font-size:1.06em}
+.net-breakdown-final{border:0;background:linear-gradient(100deg,#f5edcf,#e8d8a9);color:#3e4925;font-weight:900;font-size:1.06em}
+@media(max-width:480px){.net-breakdown-row{padding:13px 12px;gap:8px;font-size:14px}.net-breakdown-row b{font-size:15px}}
+</style>
+
 </head>
 <body>
   <div class="page">
@@ -379,7 +470,7 @@ a{color:#99551f!important}
         </div>
         <div class="miniCalc">
           Μικτό: <b><span id="fiveGross">0,00</span> €</b><br>
-          Κρατήσεις: <b><span id="fiveDed">0,00</span> €</b><br>
+          Κρατήσεις (Ανεργία 2% + ΜΤΠΥ 2%): <b><span id="fiveDed">0,00</span> €</b><br>
           Φόρος 20%: <b><span id="fiveTax">0,00</span> €</b><br>
           Καθαρό: <b><span id="fiveNet">0,00</span> €</b>
         </div>
@@ -402,7 +493,7 @@ a{color:#99551f!important}
         </div>
         <div class="miniCalc">
           Μικτό: <b><span id="nightGross">0,00</span> €</b><br>
-          Κρατήσεις: <b><span id="nightDed">0,00</span> €</b><br>
+          Κρατήσεις (Ανεργία 2% + ΜΤΠΥ 2%): <b><span id="nightDed">0,00</span> €</b><br>
           Φόρος 20%: <b><span id="nightTax">0,00</span> €</b><br>
           Καθαρό: <b><span id="nightNet">0,00</span> €</b>
         </div>
@@ -484,13 +575,40 @@ a{color:#99551f!important}
     <span>ΓΕΝΙΚΟ ΣΥΝΟΛΟ ΚΡΑΤΗΣΕΩΝ</span>
     <b><span id="dedTotal">0,00</span> €</b>
   </div>
-  <div class="total total-blue">
-    <span>ΠΛΗΡΩΤΕΟ ΠΟΣΟ</span>
-    <b><span id="netTotal">0,00</span> €</b>
+  <div class="net-breakdown" aria-live="polite">
+    <div class="net-breakdown-row">
+      <span>Καθαρός μισθός κύριας μισθοδοσίας</span>
+      <b><span id="netMainSalary">0,00</span> €</b>
+    </div>
+    <div class="net-breakdown-row">
+      <span>Καθαρά από νυχτερινά και πενθήμερα</span>
+      <b><span id="netExtrasSalary">0,00</span> €</b>
+    </div>
+    <div class="net-breakdown-row net-breakdown-final">
+      <span>ΣΥΝΟΛΟ ΚΑΘΑΡΩΝ ΜΗΝΑ</span>
+      <b><span id="netTotal">0,00</span> €</b>
+    </div>
   </div>
 </section>
 
     </div>
+
+    <section class="panel panel-tax-detail" id="taxBreakdownPanel">
+      <h2>⚖️ Αναλυτικός υπολογισμός φόρου</h2>
+      <p class="muted">Ανάλυση του φόρου κύριου μισθού με βάση το ετήσιο φορολογητέο ποσό και την κλίμακα που χρησιμοποιεί η εφαρμογή. Τα νυχτερινά και τα πενθήμερα εμφανίζονται χωριστά.</p>
+      <div class="line"><span>Ετήσιο φορολογητέο εισόδημα</span><b><span id="taxDetailAnnual">0,00</span> €</b></div>
+      <div class="table-wrap" style="overflow-x:auto">
+        <table class="deduction-table" id="taxDetailTable">
+          <thead><tr><th>Κλιμάκιο</th><th>Ποσό κλιμακίου</th><th>Συντελεστής</th><th>Φόρος</th></tr></thead>
+          <tbody id="taxDetailRows"><tr><td colspan="4">Συμπλήρωσε τα στοιχεία και πάτησε «Υπολογισμός».</td></tr></tbody>
+        </table>
+      </div>
+      <div class="line"><span>Αρχικός φόρος κλίμακας</span><b><span id="taxDetailInitial">0,00</span> €</b></div>
+      <div class="line"><span>Έκπτωση φόρου</span><b><span id="taxDetailCredit">0,00</span> €</b></div>
+      <div class="total total-red"><span>Τελικός ετήσιος φόρος</span><b><span id="taxDetailFinal">0,00</span> €</b></div>
+      <div class="total total-blue"><span>Μηνιαίος ΦΜΥ (ετήσιος ÷ 12)</span><b><span id="taxDetailMonthly">0,00</span> €</b></div>
+      <p class="muted" style="font-size:.9em">Η ανάλυση παρουσιάζει τα δεδομένα του υφιστάμενου υπολογισμού της εφαρμογής· δεν αποτελεί από μόνη της φορολογική βεβαίωση.</p>
+    </section>
 
     <section class="panel panel-cal">
       <h2>Ημερολόγιο Βαρδιών</h2>
@@ -722,9 +840,34 @@ window.PAY_TABLE = {"ranges":[{"step":"1 (ΦΡΟΥΡΟΣ)","from":0.0,"to":3.0,"
     }
     let credit = taxCreditBase(kids);
     if (annualTaxable > 12000){
-      credit = Math.max(0, credit - Math.floor((annualTaxable - 12000)/1000) * 20);
+      // Η μείωση της έκπτωσης γίνεται αναλογικά: 20 € ανά 1.000 €
+      // επιπλέον εισοδήματος, δηλαδή 2% για κάθε ευρώ πάνω από τις 12.000 €.
+      credit = Math.max(0, credit - (annualTaxable - 12000) * 0.02);
     }
-    return {taxBeforeCredit: tax, credit, finalTax: Math.max(0, tax - credit)};
+    return {taxBeforeCredit: tax, credit, finalTax: Math.max(0, tax - credit), rates};
+  }
+
+  function renderTaxBreakdown(annualTaxable, taxInfo){
+    const bounds = [10000, 20000, 30000, 40000, 60000, Infinity];
+    const labels = ['0–10.000 €', '10.000–20.000 €', '20.000–30.000 €', '30.000–40.000 €', '40.000–60.000 €', 'Άνω των 60.000 €'];
+    let previous = 0;
+    const rows = bounds.map((bound, i) => {
+      const upper = Number.isFinite(bound) ? bound : annualTaxable;
+      const taxableSlice = Math.max(0, Math.min(annualTaxable, upper) - previous);
+      const rate = taxInfo.rates[i] || 0;
+      const tax = taxableSlice * rate;
+      previous = Number.isFinite(bound) ? bound : previous;
+      return `<tr><td>${labels[i]}</td><td>${fmt(taxableSlice)} €</td><td>${(rate * 100).toLocaleString('el-GR', {maximumFractionDigits:2})}%</td><td>${fmt(tax)} €</td></tr>`;
+    }).join('');
+    const monthly = taxInfo.finalTax / 12;
+    const set = (id, value) => { const el = $(id); if (el) el.textContent = fmt(value); };
+    set('taxDetailAnnual', annualTaxable);
+    set('taxDetailInitial', taxInfo.taxBeforeCredit);
+    set('taxDetailCredit', taxInfo.credit);
+    set('taxDetailFinal', taxInfo.finalTax);
+    set('taxDetailMonthly', monthly);
+    const body = $('taxDetailRows');
+    if (body) body.innerHTML = rows;
   }
 
   function compute(){
@@ -780,9 +923,14 @@ window.PAY_TABLE = {"ranges":[{"step":"1 (ΦΡΟΥΡΟΣ)","from":0.0,"to":3.0,"
 
     const border = $('borderYes').value === 'yes' ? 130 : 0;
 
-    // Τα πενθήμερα μπορούν να καταχωρίζονται χειροκίνητα.
-    // Οι αλλαγές στο ημερολόγιο ενημερώνουν επίσης το ίδιο πεδίο αυτόματα.
-    const fiveCount = Math.max(0, Number($('fiveDaysCount').value || 0));
+    // Το πλήθος πενθημέρων δεν μπορεί να ξεπεράσει τα Σάββατα του μήνα.
+    // Σε μήνα με 4 Σάββατα επιτρέπονται έως 4, σε μήνα με 5 έως 5.
+    const monthFiveDayCap = Array.from({length: new Date(calYear, calMonth, 0).getDate()}, (_, i) =>
+      new Date(calYear, calMonth - 1, i + 1).getDay()
+    ).filter(day => day === 6).length;
+    const enteredFiveCount = Math.max(0, Math.floor(Number($('fiveDaysCount').value || 0)));
+    const fiveCount = Math.min(enteredFiveCount, monthFiveDayCap);
+    if (fiveCount !== enteredFiveCount) $('fiveDaysCount').value = String(fiveCount);
     const fiveRate = Number($('fiveDaysRate').value || 46);
     const nightCount = Number($('nightCount').value || 0);
     const nightRate = Number($('nightRate').value || 26.5);
@@ -798,11 +946,12 @@ window.PAY_TABLE = {"ranges":[{"step":"1 (ΦΡΟΥΡΟΣ)","from":0.0,"to":3.0,"
     $('dutyPay').textContent = fmt(duty);
     $('childPay').textContent = fmt(child);
 
-    const fiveDed = fiveGross * 0.02;
+    // Κάθε πρόσθετη εκκαθάριση έχει δύο κρατήσεις 2%: ανεργία και ΜΤΠΥ.
+    const fiveDed = fiveGross * 0.04;
     const fiveTax = (fiveGross - fiveDed) * 0.20;
     const fiveNet = fiveGross - fiveDed - fiveTax;
 
-    const nightDed = nightGross * 0.04;
+    const nightDed = nightGross * 0.04; // Ανεργία 2% + ΜΤΠΥ 2%.
     const nightTax = (nightGross - nightDed) * 0.20;
     const nightNet = nightGross - nightDed - nightTax;
 
@@ -855,10 +1004,13 @@ const unemp = unempBaseAmt + unempAllowAmt;
 const fiveYears = $('fiveYearsOn').value === 'yes' ? Number($('fiveYearsAmount').value || 39.87) : 0;
 const other = Number($('otherFixed').value || 0);
 
-const monthlyTaxable = Math.max(0, gross - tpdy - mtpy - teady - health - efka - unemp - fiveYears - other);
+// Ο κύριος ΦΜΥ υπολογίζεται ΜΟΝΟ στις τακτικές αποδοχές.
+// Νυχτερινά και πενθήμερα έχουν χωριστή παρακράτηση 20% πιο κάτω.
+const monthlyTaxable = Math.max(0, regular - tpdy - mtpy - teady - health - efka - unemp - fiveYears - other);
 const annualTaxable = monthlyTaxable * 12;
 const dependents = Number($('dependents')?.value || 0);
 const taxInfo = progressiveTax(annualTaxable, dependents);
+renderTaxBreakdown(annualTaxable, taxInfo);
 
 $('annualTaxable').value = fmt(annualTaxable);
 $('taxCreditOut').value = fmt(taxInfo.credit);
@@ -866,6 +1018,10 @@ $('taxCreditOut').value = fmt(taxInfo.credit);
 const monthlyTax = taxInfo.finalTax / 12;
 $('taxAmt').textContent = fmt(monthlyTax);
 $('taxMonthlyOut').value = fmt(monthlyTax);
+$('taxFiveBreakdown').textContent = fmt(fiveTax);
+$('taxNightBreakdown').textContent = fmt(nightTax);
+$('taxMonthTotal').textContent = fmt(monthlyTax + fiveTax + nightTax);
+$('poyefAmt').textContent = fmt(4);
 
 if ($('tpdyAmt')) $('tpdyAmt').textContent = fmt(tpdy);
 if ($('mtpyAmt')) $('mtpyAmt').textContent = fmt(mtpy);
@@ -886,9 +1042,24 @@ setIf('dedAllowTotal', tpdyAllowAmt + mtpyAllowAmt + teadyAllowAmt + healthAllow
 $('fiveYearsDed').textContent = fmt(fiveYears);
 $('otherAmt').textContent = fmt(other);
 
-const deds = tpdy + mtpy + teady + health + efka + unemp + fiveYears + other + monthlyTax + fiveDed + fiveTax + nightDed + nightTax;
+// Η κράτηση νεοδιόριστου ΜΤΠΥ (αν ισχύει) προστίθεται μία φορά.
+const mtpyEntryRow = $('mtpyEntryRow');
+const mtpyEntry = mtpyEntryRow && mtpyEntryRow.style.display !== 'none'
+  ? Number(String($('mtpyEntryAmt')?.textContent || '0').replace(/\./g, '').replace(',', '.')) || 0
+  : 0;
+const POYEF = 4.00;
+const baseDeductions = tpdy + mtpy + teady + health + efka + unemp + fiveYears + other + monthlyTax + POYEF + mtpyEntry;
+const extrasDeductions = fiveDed + fiveTax + nightDed + nightTax;
+const deds = baseDeductions + extrasDeductions;
+$('baseDedTotal').textContent = fmt(baseDeductions);
+$('extrasDedTotal').textContent = fmt(extrasDeductions);
 $('dedTotal').textContent = fmt(deds);
-$('netTotal').textContent = fmt(gross - deds);
+const mainSalaryNet = regular - baseDeductions;
+const extrasSalaryNet = nightNet + fiveNet;
+const monthlyNetTotal = mainSalaryNet + extrasSalaryNet;
+if ($('netMainSalary')) $('netMainSalary').textContent = fmt(mainSalaryNet);
+if ($('netExtrasSalary')) $('netExtrasSalary').textContent = fmt(extrasSalaryNet);
+$('netTotal').textContent = fmt(monthlyNetTotal);
 
 
 // Εκκαθαριστικό (1 σελίδα)
@@ -907,9 +1078,13 @@ if ($('slipUnemp')) $('slipUnemp').textContent = fmt(unemp);
 if ($('slipFiveYears')) $('slipFiveYears').textContent = fmt(fiveYears);
 if ($('slipOther')) $('slipOther').textContent = fmt(other);
 if ($('slipTax')) $('slipTax').textContent = fmt(monthlyTax);
+if ($('slipPoyef')) $('slipPoyef').textContent = fmt(POYEF);
+if ($('slipMtpyEntry')) $('slipMtpyEntry').textContent = fmt(mtpyEntry);
 
-const regularDeds = tpdy + mtpy + teady + health + efka + unemp + fiveYears + other + monthlyTax;
-if ($('slipDed')) $('slipDed').textContent = fmt(regularDeds);
+const regularDeds = baseDeductions;
+if ($('slipBaseDed')) $('slipBaseDed').textContent = fmt(regularDeds);
+if ($('slipExtrasDed')) $('slipExtrasDed').textContent = fmt(extrasDeductions);
+if ($('slipDed')) $('slipDed').textContent = fmt(deds);
 
 if ($('slipNightGross')) $('slipNightGross').textContent = fmt(nightGross);
 if ($('slipNightDedTax')) $('slipNightDedTax').textContent = fmt(nightDed + nightTax);
@@ -921,7 +1096,7 @@ if ($('slipFiveNet')) $('slipFiveNet').textContent = fmt(fiveNet);
 
 const extrasNet = nightNet + fiveNet;
 if ($('slipExtrasNet')) $('slipExtrasNet').textContent = fmt(extrasNet);
-if ($('slipNet')) $('slipNet').textContent = fmt((regular - regularDeds) + extrasNet);
+if ($('slipNet')) $('slipNet').textContent = fmt(monthlyNetTotal);
 
 
 
@@ -1066,30 +1241,21 @@ if ($('slipNet')) $('slipNet').textContent = fmt((regular - regularDeds) + extra
       if (val === 'N' || val === 'PN') nights += 1;
     }
 
-    // Count only actual five-day periods entered in the calendar.
-    // A period is identified by its Saturday date. Count it once if a
-    // qualifying shift exists on Friday night, Saturday, or Sunday.
-    // This also includes periods crossing a month boundary (e.g. Sunday 1).
-    const fiveDayPeriods = new Set();
+    // Κάθε επιλέξιμη βάρδια Παρασκευής (νύχτα), Σαββάτου ή Κυριακής
+    // μετρά ως ένα πενθήμερο. Δεν συγχωνεύουμε Σάββατο και Κυριακή.
+    // Το ανώτατο μηνιαίο όριο ισούται με τα Σάββατα του μήνα (4 ή 5).
+    let fiveDayCount = 0;
+    let saturdayCap = 0;
     for (let d = 1; d <= dim; d++){
       const date = new Date(calYear, calMonth - 1, d);
       const dow = date.getDay();
       const val = shifts[iso(calYear, calMonth, d)] || '';
-      let anchor = null;
-
-      if (dow === 5 && (val === 'N' || val === 'PN')) {
-        anchor = new Date(calYear, calMonth - 1, d + 1); // Friday night -> Saturday
-      } else if (dow === 6 && ['P','A','N','PN'].includes(val)) {
-        anchor = new Date(calYear, calMonth - 1, d); // Saturday duty
-      } else if (dow === 0 && ['P','A','N','PN'].includes(val)) {
-        anchor = new Date(calYear, calMonth - 1, d - 1); // Sunday duty -> Saturday
-      }
-
-      if (anchor) {
-        fiveDayPeriods.add(iso(anchor.getFullYear(), anchor.getMonth() + 1, anchor.getDate()));
-      }
+      if (dow === 6) saturdayCap++;
+      const fridayNight = dow === 5 && (val === 'N' || val === 'PN');
+      const weekendDuty = (dow === 6 || dow === 0) && ['P','A','N','PN'].includes(val);
+      if (fridayNight || weekendDuty) fiveDayCount++;
     }
-    const fiveDayCount = fiveDayPeriods.size;
+    fiveDayCount = Math.min(fiveDayCount, saturdayCap);
 
     $('sumNights').textContent = String(nights);
     $('sumFivedays').textContent = String(fiveDayCount);
@@ -1262,158 +1428,7 @@ if ($('slipNet')) $('slipNet').textContent = fmt((regular - regularDeds) + extra
 })();
 </script>
 
-  <script>
-  /* v44 — Διόρθωση φορολογίας νυχτερινών / πενθημέρων
-     Τα πρόσθετα φορολογούνται ξεχωριστά και ΔΕΝ αυξάνουν ξανά
-     τον φόρο του κύριου μισθού. */
-  (() => {
-    const byId = (id) => document.getElementById(id);
-    const num = (value) => {
-      if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
-      const s = String(value ?? '')
-        .replace(/\s/g, '')
-        .replace(/€/g, '')
-        .replace(/\./g, '')
-        .replace(',', '.');
-      const n = parseFloat(s);
-      return Number.isFinite(n) ? n : 0;
-    };
-    const money = (v) => Number(v || 0).toLocaleString('el-GR', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-    const setText = (id, value) => {
-      const el = byId(id);
-      if (el) el.textContent = money(value);
-    };
-    const setValue = (id, value) => {
-      const el = byId(id);
-      if (el) el.value = money(value);
-    };
-    const readText = (id) => {
-      const el = byId(id);
-      return el ? num(el.textContent) : 0;
-    };
-    const fire = (el) => {
-      if (!el) return;
-      el.dispatchEvent(new Event('input', { bubbles: true }));
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-    };
 
-    let patching = false;
-    let timer = null;
-
-    function applyExtrasTaxFix() {
-      if (patching) return;
-      const five = byId('fiveDaysCount');
-      const night = byId('nightCount');
-      const taxEl = byId('taxAmt');
-      if (!five || !night || !taxEl) return;
-
-      const fiveVal = five.value;
-      const nightVal = night.value;
-      const hasExtras = num(fiveVal) > 0 || num(nightVal) > 0;
-      const POYEF = 4.00;
-
-      patching = true;
-      try {
-        // 1) Ο φόρος κύριου μισθού πρέπει να υπολογίζεται χωρίς νύχτες/5μερα.
-        let baseTax;
-        let baseAnnualTaxable;
-        let baseTaxCredit;
-        if (hasExtras) {
-          five.value = '0';
-          night.value = '0';
-          fire(five);
-          fire(night);
-          baseTax = readText('taxAmt');
-          baseAnnualTaxable = byId('annualTaxable') ? byId('annualTaxable').value : null;
-          baseTaxCredit = byId('taxCreditOut') ? byId('taxCreditOut').value : null;
-
-          // 2) Επαναφέρουμε νύχτες/5μερα για τις δικές τους κρατήσεις/φόρο.
-          five.value = fiveVal;
-          night.value = nightVal;
-          fire(five);
-          fire(night);
-        } else {
-          baseTax = readText('taxAmt');
-          baseAnnualTaxable = byId('annualTaxable') ? byId('annualTaxable').value : null;
-          baseTaxCredit = byId('taxCreditOut') ? byId('taxCreditOut').value : null;
-        }
-
-        // 3) Κύριες κρατήσεις (χωρίς τον φόρο κύριου μισθού).
-        const baseDeductions =
-          readText('tpdyAmt') +
-          readText('mtpyAmt') +
-          readText('teadyAmt') +
-          readText('healthAmt') +
-          readText('efkaAmt') +
-          readText('unempAmt') +
-          readText('fiveYearsDed') +
-          readText('otherAmt');
-
-        // 4) Νύχτες/5μερα: οι δικές τους κρατήσεις + ο δικός τους φόρος 20%.
-        const extrasDeductions =
-          readText('fiveDed') + readText('fiveTax') +
-          readText('nightDed') + readText('nightTax');
-
-        // Κράτηση νεοδιόριστου ΜΤΠΥ (1ο έτος): προστίθεται μία φορά
-        // στις βασικές κρατήσεις, χωρίς να επηρεάζει τον φόρο των extras.
-        const mtpyEntryRow = byId('mtpyEntryRow');
-        const mtpyEntry = mtpyEntryRow && mtpyEntryRow.style.display !== 'none'
-          ? readText('mtpyEntryAmt')
-          : 0;
-        const baseDeductionsTotal = baseDeductions + POYEF + baseTax + mtpyEntry;
-        const correctedDeductions = baseDeductionsTotal + extrasDeductions;
-        const gross = readText('grossTotal');
-        const correctedNet = gross - correctedDeductions;
-
-        // Εμφάνιση σωστού φόρου και τελικών ποσών.
-        setText('taxAmt', baseTax);
-        setText('taxFiveBreakdown', readText('fiveTax'));
-        setText('taxNightBreakdown', readText('nightTax'));
-        setText('taxMonthTotal', baseTax + readText('fiveTax') + readText('nightTax'));
-        setText('poyefAmt', POYEF);
-        setValue('taxMonthlyOut', baseTax);
-        setText('baseDedTotal', baseDeductionsTotal);
-        setText('extrasDedTotal', extrasDeductions);
-        setText('dedTotal', correctedDeductions);
-        setText('netTotal', correctedNet);
-
-        // Το ετήσιο φορολογητέο/έκπτωση αφορούν πλέον μόνο τον κύριο μισθό.
-        if (baseAnnualTaxable !== null && byId('annualTaxable')) byId('annualTaxable').value = baseAnnualTaxable;
-        if (baseTaxCredit !== null && byId('taxCreditOut')) byId('taxCreditOut').value = baseTaxCredit;
-
-        // Εκκαθαριστικό / PDF.
-        setText('slipTax', baseTax);
-        setText('slipPoyef', POYEF);
-        setText('slipBaseDed', baseDeductionsTotal);
-        setText('slipExtrasDed', extrasDeductions);
-        setText('slipDed', correctedDeductions);
-        setText('slipNet', correctedNet);
-      } finally {
-        patching = false;
-      }
-    }
-
-    function scheduleFix() {
-      if (patching) return;
-      clearTimeout(timer);
-      timer = setTimeout(applyExtrasTaxFix, 0);
-    }
-
-    window.addEventListener('load', () => {
-      // Εκτελείται μετά το app.js και ακολουθεί κάθε αλλαγή στοιχείων/ημερολογίου.
-      document.addEventListener('input', scheduleFix, true);
-      document.addEventListener('change', scheduleFix, true);
-      document.addEventListener('click', () => setTimeout(scheduleFix, 0), true);
-      // Το ποσό νεοδιόριστου ΜΤΠΥ ενημερώνεται από το επόμενο script.
-      // Όταν αλλάξει, ζητάμε νέο ενιαίο υπολογισμό συνόλων.
-      document.addEventListener('mtpy-entry-updated', scheduleFix);
-      setTimeout(scheduleFix, 50);
-    });
-  })();
-  </script>
 
   <script>
   /* v46 — Ξεχωριστή μισθολογική / βαθμολογική υπηρεσία + δικαίωμα εγγραφής ΜΤΠΥ από μικτές τακτικές αποδοχές */
@@ -1486,12 +1501,16 @@ if ($('slipNet')) $('slipNet').textContent = fmt((regular - regularDeds) + extra
 
     function apply() {
       updateServiceInfo();
-      // Τα τελικά σύνολα γράφονται πλέον μόνο από applyExtrasTaxFix(),
-      // το οποίο συνυπολογίζει φόρους extras και κράτηση νεοδιόριστου ΜΤΠΥ.
+      // Η κύρια συνάρτηση compute() υπολογίζει τα σύνολα.
+      // Ενημερώνουμε εδώ μόνο την κράτηση ΜΤΠΥ νεοδιόριστου.
       updateMTPYEntry();
     }
 
     window.addEventListener('load', () => {
+      document.addEventListener('mtpy-entry-updated', () => {
+        const trigger = byId('calcDate');
+        if (trigger) trigger.dispatchEvent(new Event('input', { bubbles: true }));
+      });
       document.addEventListener('input', () => setTimeout(apply, 20), true);
       document.addEventListener('change', () => setTimeout(apply, 20), true);
       document.addEventListener('click', () => setTimeout(apply, 30), true);
