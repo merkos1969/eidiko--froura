@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Μισθολόγιο Εξωτερικής Φρούρησης</title>
+  <link rel="stylesheet" href="https://merkos1969.github.io/eidiko--froura/style.css?v=47">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#203b46">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Froura">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+    .deduction-table-wrap{width:100%;overflow-x:auto;margin:14px 0;border-radius:12px}
+    .deduction-table{width:100%;border-collapse:collapse;min-width:420px;background:#050505;color:#f5f7fa;font-size:clamp(12px,2.7vw,16px)}
+    .deduction-table th,.deduction-table td{padding:12px 9px;border-bottom:1px solid #292929;text-align:right;vertical-align:middle}
+    .deduction-table th:first-child,.deduction-table td:first-child{text-align:left;width:44%}
+    .deduction-table thead th{font-weight:800;color:#fff;background:#111}
+    .deduction-table .deduction-total-row td{font-weight:800;border-top:2px solid #1d5130;background:#102d1d}
+    @media(max-width:480px){.deduction-table th,.deduction-table td{padding:10px 6px}.deduction-table th:first-child,.deduction-table td:first-child{width:42%}}
+  </style>
+
+<style>
+.insurance-choice { margin: 12px 0 10px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; }
+.insurance-choice-title { font-weight: 800; margin: 0 0 10px; color: #263244; }
+.insurance-choice-buttons { display: flex; gap: 8px; }
+.insurance-choice-btn { flex: 1; min-height: 44px; padding: 10px 8px; border: 2px solid #b9c2cc; border-radius: 10px; background: #fff; color: #273244; font: inherit; font-weight: 700; cursor: pointer; }
+.insurance-choice-btn[aria-pressed="true"] { background: #174b2d; border-color: #174b2d; color: #fff; box-shadow: 0 2px 7px #174b2d33; }
+@media (max-width: 420px) { .insurance-choice-btn { font-size: 14px; } }
+</style>
+
+
+<style id="mobile-layout-fix">
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .page { width: 100%; max-width: 100%; min-width: 0; margin-left: auto; margin-right: auto; }
+  .panel, .panel-main, .panel-cal, section, .card { min-width: 0; max-width: 100%; }
+  .deduction-table-wrap { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .deduction-table {
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+    font-size: clamp(10px, 2.65vw, 14px);
+  }
+  .deduction-table th, .deduction-table td {
+    padding: 9px 4px !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .deduction-table th:first-child, .deduction-table td:first-child { width: 43%; }
+  .deduction-table th:nth-child(2), .deduction-table td:nth-child(2),
+  .deduction-table th:nth-child(3), .deduction-table td:nth-child(3) { width: 28.5%; }
+  .insurance-choice { width: 100%; max-width: 100%; }
+  .total {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+  .total > span { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+  .total > b { flex: 0 1 auto; max-width: 100%; white-space: nowrap; margin-left: auto; }
+  .line { min-width: 0; max-width: 100%; }
+  .line > span { min-width: 0; overflow-wrap: anywhere; }
+  .line > b { flex-shrink: 0; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .deduction-table { font-size: 10.5px; }
+    .deduction-table th, .deduction-table td { padding: 8px 3px !important; }
+    .total { gap: 6px; padding: 10px; }
+    .total > span { flex-basis: 150px; }
+  }
+</style>
+
+
+<style id="premium-olive-amber-theme">
+:root{
+ --ink:#29351f;--muted:#66704c;--forest:#273617;--olive:#5f6c37;
+ --olive-light:#7c884e;--ivory:#fefaDF;--amber:#dca15d;--rust:#bc6c25;
+ --paper:#fffdf4;--line:#d9d4bd;
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{
+ background:linear-gradient(145deg,#f5f1df 0%,#eeecd9 46%,#e6e9d2 100%)!important;
+ color:var(--ink)!important;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+}
+body{line-height:1.5}
+.page{max-width:1000px!important;margin:0 auto!important;padding:18px!important}
+.topbar{
+ position:relative;overflow:hidden;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:18px!important;padding:26px!important;
+ border-radius:25px!important;
+ background:linear-gradient(118deg,#273617 0%,#46572b 48%,#687543 100%)!important;
+ border:1px solid #87915b!important;color:#fff!important;
+ box-shadow:0 15px 32px #27361735!important
+}
+.topbar:after{
+ content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+ right:-75px;top:-125px;border:1px solid #ffffff38;
+ box-shadow:0 0 0 24px #ffffff0c,0 0 0 50px #ffffff08;pointer-events:none
+}
+.brandTitle{font-size:clamp(25px,4vw,36px)!important;line-height:1.12!important;letter-spacing:-.7px!important;font-weight:850!important;color:#fff!important}
+.brandSub{font-size:clamp(14px,2vw,18px)!important;line-height:1.35!important;color:#f5f0dc!important;font-weight:650!important}
+.topbar>div:last-child{position:relative;z-index:1}
+.topbar .printBtn{
+ background:linear-gradient(135deg,#fefaDF,#ead9b5)!important;color:#29351f!important;
+ border:1px solid #d5b77e!important;border-radius:14px!important;
+ box-shadow:0 4px 12px #17220f45!important;font-weight:800!important
+}
+.panel,.card,.slipBlock,.insurance-choice{
+ background:linear-gradient(155deg,#fffef8 0%,#f6f1df 100%)!important;
+ border:1px solid #d7d2bb!important;border-radius:23px!important;
+ box-shadow:0 9px 24px #3b42201a,0 2px 5px #3b42200a!important;
+ color:var(--ink)!important;padding:22px!important
+}
+.panel{margin:18px 0!important}
+h2,.slipHead{color:#4c5a2c!important;font-weight:850!important;letter-spacing:-.35px!important;border-color:#d7bd8d!important}
+h2{font-size:clamp(23px,3.2vw,30px)!important;margin:0 0 16px!important}
+label,.field label{color:#525c3c!important;font-weight:750!important;font-size:15px!important}
+.field{margin-bottom:14px!important}
+input,select,textarea{
+ min-height:52px!important;padding:12px 15px!important;border:1.5px solid #c9c6ad!important;
+ border-radius:15px!important;background:#fffef9!important;color:#29351f!important;
+ font-size:17px!important;box-shadow:inset 0 1px 2px #2736170b!important;
+ transition:border-color .18s,box-shadow .18s
+}
+input:focus,select:focus,textarea:focus{
+ outline:none!important;border-color:#b97835!important;
+ box-shadow:0 0 0 4px #dca15d38!important
+}
+button,.printBtn,.navBtn,.shiftBtn,#copyBtn,#clearMonthBtn{
+ border:1px solid #394b24!important;border-radius:13px!important;
+ background:linear-gradient(135deg,#46572b 0%,#687543 100%)!important;
+ color:#fffdf0!important;font-weight:800!important;
+ box-shadow:0 4px 10px #27361730!important;
+ transition:transform .16s,filter .16s,box-shadow .16s
+}
+button:hover,.printBtn:hover,.navBtn:hover,.shiftBtn:hover{
+ filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 7px 14px #27361735!important
+}
+button:active,.printBtn:active,.navBtn:active,.shiftBtn:active{transform:translateY(0)}
+.shiftBtn.active,.active{
+ background:linear-gradient(135deg,#dca15d,#edc58d)!important;
+ color:#342817!important;border-color:#b97835!important
+}
+.insurance-choice{background:#eeeedf!important;border-color:#c9cba9!important}
+.insurance-choice-title{color:#4c5a2c!important;font-weight:850!important}
+.insurance-choice-btn{
+ background:#fffdf4!important;color:#4c5a2c!important;border:1.5px solid #bfc49f!important;
+ border-radius:13px!important
+}
+.insurance-choice-btn[aria-pressed="true"]{
+ background:linear-gradient(135deg,#46572b,#687543)!important;color:#fff!important;border-color:#394b24!important
+}
+.miniCalc{
+ padding:15px 17px!important;border-radius:16px!important;
+ background:linear-gradient(120deg,#f4edda,#eee3c9)!important;
+ border:1px solid #ddc99f!important;color:#51472f!important;
+ box-shadow:inset 0 1px #ffffffb8!important;line-height:1.7!important
+}
+.total{padding:15px 18px!important;border-radius:17px!important;font-weight:850!important;box-shadow:0 5px 13px #27361712!important}
+.total-green{
+ background:linear-gradient(100deg,#e0e7c9,#c5d19c)!important;
+ color:#2c421d!important;border:1px solid #a9b77b!important
+}
+.total-red{
+ background:linear-gradient(100deg,#f2dfc6,#e7bd8e)!important;
+ color:#704016!important;border:1px solid #d6a36a!important
+}
+.total-blue{
+ background:linear-gradient(100deg,#f5edcf,#e8d8a9)!important;
+ color:#4e4725!important;border:1px solid #d6c48d!important
+}
+.line{border-color:#dedbc9!important}
+.deduction-table-wrap{border-radius:15px!important;box-shadow:0 3px 12px #27361712!important}
+.deduction-table{background:#fffdf5!important;color:#3b402d!important}
+.deduction-table thead th{
+ background:linear-gradient(90deg,#273617,#526332)!important;color:#fffdf0!important;padding:13px 10px!important
+}
+.deduction-table th,.deduction-table td{border-color:#e1ddcc!important;padding:11px 9px!important}
+.deduction-table tbody tr:nth-child(even) td{background:#f7f4e8!important}
+.deduction-table .deduction-total-row td{
+ background:#eee6cf!important;color:#4b4a2a!important;border-top:2px solid #c99552!important;font-weight:850!important
+}
+.toolbar,.copyRow{background:#f0eddc!important;border:1px solid #d8d1b6!important;border-radius:14px!important}
+.calTitle{color:#4c5a2c!important;font-weight:850!important}
+.weekdays{color:#596638!important;font-weight:800!important}
+.calGrid{background:#fffdf5!important;border-radius:14px!important;overflow:hidden}
+.calGrid>div,.day,.calendar-day{border-color:#e0ddce!important}
+.badge{border-radius:8px!important;font-weight:800!important}
+.bP{background:#e8d3a9!important;color:#68451e!important}
+.bA{background:#e5c18e!important;color:#69421c!important}
+.bN{background:#dce2c5!important;color:#354522!important}
+.bAD{background:#f2e8c9!important;color:#66552b!important}
+.bR{background:#d9e2bd!important;color:#34491f!important}
+.footer{color:#697052!important}
+a{color:#99551f!important}
+@media(max-width:650px){
+ .page{padding:10px!important}
+ .topbar{padding:20px!important;border-radius:21px!important;gap:12px!important;align-items:stretch!important;flex-direction:column!important}
+ .topbar>div:last-child{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .topbar .printBtn{min-height:54px!important;padding:10px!important;font-size:14px!important}
+ .panel,.card,.slipBlock,.insurance-choice{padding:17px!important;border-radius:20px!important}
+ .panel{margin:14px 0!important}.field{margin-bottom:12px!important}
+ input,select,textarea{min-height:54px!important;font-size:17px!important}
+ .total{font-size:16px!important}
+}
+@media print{
+ html,body{background:#fff!important}
+ .topbar{background:#46572b!important;box-shadow:none!important}
+ .panel,.card,.slipBlock{box-shadow:none!important;break-inside:avoid}
+}
+</style>
+
+
+<style id="calendar-derived-five-days">
+#fiveDaysCount {
+  background: #fffaf0 !important;
+  color: #263a29 !important;
+  font-weight: 800 !important;
+  cursor: text;
+  border: 2px solid #b58a4b !important;
+}
+</style>
+
+<style id="night-count-source-toggle-theme">
+.night-source-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.night-source-btn{
+  flex:1 1 130px;min-height:42px;padding:9px 12px;
+  border:1.5px solid #b8b99a!important;border-radius:12px!important;
+  background:#fffdf4!important;color:#34452b!important;
+  -webkit-text-fill-color:#34452b!important;font-size:14px!important;
+  font-weight:800!important;box-shadow:0 3px 8px rgba(39,49,29,.10)!important;
+}
+.night-source-btn[aria-pressed="true"]{
+  background:linear-gradient(135deg,#344b25,#71844a)!important;
+  border-color:#344b25!important;color:#fffdf5!important;
+  -webkit-text-fill-color:#fffdf5!important;
+}
+.night-source-info{display:block;margin-top:7px;color:#62684c!important;font-size:12px;line-height:1.4;opacity:1!important}
+</style>
+
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        
+        <div>
+          <div class="brandTitle">Υπολογιστής Μισθοδοσίας</div>
+          <div class="brandSub">Εξωτερικής Φρούρησης – Ειδικό Μισθολόγιο</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="printBtn" type="button" onclick="window.print()">Εκκαθαριστικό / PDF</button><button class="printBtn" id="resetStorageBtn" type="button">Μηδενισμός αποθήκευσης</button></div>
+    </header>
+
+    <section class="panel panel-top">
+      <h2>Στοιχεία</h2>
+      <div class="grid2">
+<select id="insurance" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;"><option value="pre93">Πριν από 01/01/1993</option><option value="post93" selected>Μετά από 01/01/1993</option></select>
+        <div class="field">
+          <label>Οικογενειακή κατάσταση</label>
+          <select id="family">
+            <option value="single" selected>Άγαμος</option>
+            <option value="married">Έγγαμος</option>
+            <option value="divorced">Διαζευγμένος</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Τέκνα οικογενειακού επιδόματος</label>
+          <select id="kids">
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Εξαρτώμενα τέκνα (φορολογία)</label>
+          <select id="dependents">
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ημερομηνία Υπολογισμού</label>
+          <input id="calcDate" type="date">
+        </div>
+        <div class="field">
+          <label>Ημ/νία Γέννησης</label>
+          <input id="birthDate" type="date">
+        </div>
+        <div class="field">
+          <label>Ημερομηνία διορισμού ΥΕΦΚΚ</label>
+          <input id="hireDate" type="date" value="2000-07-20">
+        </div>
+        <div class="field">
+          <label>Προϋπηρεσία στο Δημόσιο πριν την ΥΕΦΚΚ (μήνες)</label>
+          <input id="preServiceMonths" type="number" min="0" step="1" value="0" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label>Βαθμολογικός χρόνος</label>
+          <input id="gradeYears" type="text" readonly value="-">
+        </div>
+        <div class="field">
+          <label>Μισθολογικός χρόνος</label>
+          <input id="salaryYears" type="text" readonly value="-">
+        </div>
+        <div class="field">
+          <label>Βαθμός (με βάση τον βαθμολογικό χρόνο)</label>
+          <input id="gradeRank" type="text" readonly value="-">
+        </div>
+        <div class="field">
+          <label>Έτη υπηρεσίας</label>
+          <input id="years" type="text" readonly value="-">
+        </div>
+        <div class="field">
+          <label>Κλιμάκιο</label>
+          <input id="step" type="text" readonly value="-">
+        </div>
+        <div class="field">
+          <label>Εύρος ετών κλιμακίου</label>
+          <input id="rangeLabel" type="text" readonly value="-">
+        </div>
+        <div class="field">
+          <label>Ετήσιο φορολογητέο</label>
+          <input id="annualTaxable" type="text" readonly value="0,00">
+        </div>
+        <div class="field">
+          <label>Έκπτωση φόρου</label>
+          <input id="taxCreditOut" type="text" readonly value="0,00">
+        </div>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section class="panel panel-pay">
+        <h2>Αποδοχές</h2>
+        <div class="line"><span>Βασικός μισθός</span><b><span id="basePay">0,00</span> €</b></div>
+        <div class="line base-formula-line"><b id="baseFormula">—</b></div>
+        <div class="line"><span>Επίδομα ιδιαίτερων καθηκόντων</span><b><span id="dutyPay">0,00</span> €</b></div>
+        <div class="line"><span>Επίδομα τέκνων</span><b><span id="childPay">0,00</span> €</b></div>
+        <div class="line"><span>Επίδομα παραμεθορίου</span><b><span id="borderPay">0,00</span> €</b></div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Παραμεθόριος (+130 € / μήνα)</label>
+            <select id="borderYes">
+              <option value="no" selected>ΟΧΙ</option>
+              <option value="yes">ΝΑΙ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Πενθήμερα / μήνα (χειροκίνητα ή από το ημερολόγιο)</label>
+            <input id="fiveDaysCount" type="number" min="0" step="1" value="0" title="Μπορείς να τα καταχωρίσεις χειροκίνητα ή να ενημερωθούν από το ημερολόγιο">
+          </div>
+          <div class="field">
+            <label>Τιμή πενθημέρου (€)</label>
+            <input id="fiveDaysRate" type="number" step="0.01" value="46">
+          </div>
+        </div>
+        <div class="miniCalc">
+          Μικτό: <b><span id="fiveGross">0,00</span> €</b><br>
+          Κρατήσεις (Ανεργία 2% + ΜΤΠΥ 2%): <b><span id="fiveDed">0,00</span> €</b><br>
+          Φόρος 20%: <b><span id="fiveTax">0,00</span> €</b><br>
+          Καθαρό: <b><span id="fiveNet">0,00</span> €</b>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Νυχτερινά / μήνα</label>
+            <input id="nightCount" type="number" min="0" step="1" value="0"
+                   title="Χειροκίνητη καταχώριση ή αυτόματη ενημέρωση από το ημερολόγιο">
+            <div class="night-source-toggle" role="group" aria-label="Πηγή νυχτερινών">
+              <button type="button" id="nightManualMode" class="night-source-btn" aria-pressed="false">✍ Χειροκίνητα</button>
+              <button type="button" id="nightCalendarMode" class="night-source-btn" aria-pressed="true">📅 Από ημερολόγιο</button>
+            </div>
+            <small id="nightSourceInfo" class="night-source-info">Ο αριθμός ενημερώνεται από τις νυχτερινές βάρδιες του ημερολογίου.</small>
+          </div>
+          <div class="field">
+            <label>Τιμή νύχτας (€)</label>
+            <input id="nightRate" type="number" step="0.01" value="26.5">
+          </div>
+        </div>
+        <div class="miniCalc">
+          Μικτό: <b><span id="nightGross">0,00</span> €</b><br>
+          Κρατήσεις (Ανεργία 2% + ΜΤΠΥ 2%): <b><span id="nightDed">0,00</span> €</b><br>
+          Φόρος 20%: <b><span id="nightTax">0,00</span> €</b><br>
+          Καθαρό: <b><span id="nightNet">0,00</span> €</b>
+        </div>
+
+        <div class="total total-green">
+          <span>ΣΥΝΟΛΟ ΑΠΟΔΟΧΩΝ</span>
+          <b><span id="grossTotal">0,00</span> €</b>
+        </div>
+      </section>
+
+      
+<section class="panel panel-ded">
+  <h2>Κρατήσεις</h2>
+
+  <div class="grid2">
+    <div class="field">
+      <label>Αναγνώριση 5ετίας</label>
+      <select id="fiveYearsOn">
+        <option value="no" selected>ΟΧΙ</option>
+        <option value="yes">ΝΑΙ</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Ποσό 5ετίας (€)</label>
+      <input id="fiveYearsAmount" type="number" step="0.01" value="39.87">
+    </div>
+    <div class="field">
+      <label>Λοιπές κρατήσεις (€)</label>
+      <input id="otherFixed" type="number" step="0.01" value="0">
+    </div>
+    <div class="field">
+      <label>Μηνιαίος φόρος (αυτόματος)</label>
+      <input id="taxMonthlyOut" type="text" readonly value="0,00">
+    </div>
+  </div>
+<div class="deduction-table-wrap">
+    
+<div class="insurance-choice" role="group" aria-label="Επιλογή ασφαλιστικού καθεστώτος">
+  <div class="insurance-choice-title">Ασφαλιστικό καθεστώς</div>
+  <div class="insurance-choice-buttons">
+    <button type="button" class="insurance-choice-btn" data-insurance="pre93" aria-pressed="false">Πριν το 1993</button>
+    <button type="button" class="insurance-choice-btn" data-insurance="post93" aria-pressed="true">Μετά το 1993</button>
+  </div>
+</div>
+<table class="deduction-table">
+      <thead><tr><th>Κράτηση</th><th>Βασικός μισθός</th><th>Επιδόματα</th></tr></thead>
+      <tbody>
+        <tr><td>ΤΠΔΥ 4%</td><td><span id="tpdyBase">0,00</span> €</td><td><span id="tpdyAllow">—</span></td></tr>
+        <tr><td>ΜΤΠΥ</td><td><span id="mtpyBase">0,00</span> €</td><td><span id="mtpyAllow">0,00</span> €</td></tr>
+        <tr><td>ΤΕΑΔΥ 3%</td><td><span id="teadyBase">0,00</span> €</td><td><span id="teadyAllow">—</span></td></tr>
+        <tr><td>Υγειονομική 2,05%</td><td><span id="healthBase">0,00</span> €</td><td><span id="healthAllow">0,00</span> €</td></tr>
+        <tr><td>ΕΦΚΑ σύνταξη 6,67%</td><td><span id="efkaBase">0,00</span> €</td><td><span id="efkaAllow">—</span></td></tr>
+        <tr><td>Ανεργία 2%</td><td><span id="unempBase">0,00</span> €</td><td><span id="unempAllow">0,00</span> €</td></tr>
+        <tr class="deduction-total-row"><td>Σύνολο</td><td><span id="dedBaseTotal">0,00</span> €</td><td><span id="dedAllowTotal">0,00</span> €</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="display:none" aria-hidden="true">
+  <div class="line"><span>ΤΠΔΥ (4%)</span><b><span id="tpdyAmt">0,00</span> €</b></div>
+  <div class="line"><span>ΜΤΠΥ</span><b><span id="mtpyAmt">0,00</span> €</b></div>
+  
+  <div class="line"><span>ΤΕΑΔΥ (3%)</span><b><span id="teadyAmt">0,00</span> €</b></div>
+  <div class="line"><span>Υγειονομική (2,05%)</span><b><span id="healthAmt">0,00</span> €</b></div>
+  <div class="line"><span>ΕΦΚΑ σύνταξη (6,67%)</span><b><span id="efkaAmt">0,00</span> €</b></div>
+  <div class="line"><span>Ανεργία (2%)</span><b><span id="unempAmt">0,00</span> €</b></div>
+  </div>
+  <div class="line" id="mtpyEntryRow" style="display:none"><span>Κράτηση νεοδιόριστου υπέρ ΜΤΠΥ (1ο έτος)</span><b><span id="mtpyEntryAmt">0,00</span> €</b></div>
+  <div class="line"><span>Εισφορά ΠΟΥΕΦ</span><b><span id="poyefAmt">4,00</span> €</b></div>
+  <div class="line"><span>Αναγνώριση 5ετίας</span><b><span id="fiveYearsDed">0,00</span> €</b></div>
+  <div class="line"><span>Λοιπές κρατήσεις</span><b><span id="otherAmt">0,00</span> €</b></div>
+  <div class="line"><span>Φόρος κύριου μισθού (ΦΜΥ)</span><b><span id="taxAmt">0,00</span> €</b></div>
+  <div class="line"><span>Φόρος πενθημέρων (20%)</span><b><span id="taxFiveBreakdown">0,00</span> €</b></div>
+  <div class="line"><span>Φόρος νυχτερινών (20%)</span><b><span id="taxNightBreakdown">0,00</span> €</b></div>
+  <div class="line"><span><strong>ΣΥΝΟΛΟ ΦΟΡΟΥ ΜΗΝΑ</strong></span><b><strong><span id="taxMonthTotal">0,00</span> €</strong></b></div>
+
+  <div class="line"><span>Σύνολο κρατήσεων κύριου μισθού</span><b><span id="baseDedTotal">0,00</span> €</b></div>
+  <div class="line"><span>Κρατήσεις + φόρος νυχτών/5ημέρων</span><b><span id="extrasDedTotal">0,00</span> €</b></div>
+  <div class="total total-red">
+    <span>ΓΕΝΙΚΟ ΣΥΝΟΛΟ ΚΡΑΤΗΣΕΩΝ</span>
+    <b><span id="dedTotal">0,00</span> €</b>
+  </div>
+  <div class="total total-blue">
+    <span>ΠΛΗΡΩΤΕΟ ΠΟΣΟ</span>
+    <b><span id="netTotal">0,00</span> €</b>
+  </div>
+</section>
+
+    </div>
+
+    <section class="panel panel-tax-detail" id="taxBreakdownPanel">
+      <h2>⚖️ Αναλυτικός υπολογισμός φόρου</h2>
+      <p class="muted">Ανάλυση του φόρου κύριου μισθού με βάση το ετήσιο φορολογητέο ποσό και την κλίμακα που χρησιμοποιεί η εφαρμογή. Τα νυχτερινά και τα πενθήμερα εμφανίζονται χωριστά.</p>
+      <div class="line"><span>Ετήσιο φορολογητέο εισόδημα</span><b><span id="taxDetailAnnual">0,00</span> €</b></div>
+      <div class="table-wrap" style="overflow-x:auto">
+        <table class="deduction-table" id="taxDetailTable">
+          <thead><tr><th>Κλιμάκιο</th><th>Ποσό κλιμακίου</th><th>Συντελεστής</th><th>Φόρος</th></tr></thead>
+          <tbody id="taxDetailRows"><tr><td colspan="4">Συμπλήρωσε τα στοιχεία και πάτησε «Υπολογισμός».</td></tr></tbody>
+        </table>
+      </div>
+      <div class="line"><span>Αρχικός φόρος κλίμακας</span><b><span id="taxDetailInitial">0,00</span> €</b></div>
+      <div class="line"><span>Έκπτωση φόρου</span><b><span id="taxDetailCredit">0,00</span> €</b></div>
+      <div class="total total-red"><span>Τελικός ετήσιος φόρος</span><b><span id="taxDetailFinal">0,00</span> €</b></div>
+      <div class="total total-blue"><span>Μηνιαίος ΦΜΥ (ετήσιος ÷ 12)</span><b><span id="taxDetailMonthly">0,00</span> €</b></div>
+      <p class="muted" style="font-size:.9em">Η ανάλυση παρουσιάζει τα δεδομένα του υφιστάμενου υπολογισμού της εφαρμογής· δεν αποτελεί από μόνη της φορολογική βεβαίωση.</p>
+    </section>
+
+    <section class="panel panel-cal">
+      <h2>Ημερολόγιο Βαρδιών</h2>
+
+      <div class="toolbar">
+        <button id="prevMonth" class="navBtn" type="button">◀</button>
+        <div id="calTitle" class="calTitle">—</div>
+        <button id="nextMonth" class="navBtn" type="button">▶</button>
+      </div>
+
+      <div class="shiftRow">
+        <button class="shiftBtn active" data-shift="P" type="button"><span class="badge bP">ΠΡ</span></button>
+        <button class="shiftBtn" data-shift="A" type="button"><span class="badge bA">ΑΠ</span></button>
+        <button class="shiftBtn" data-shift="N" type="button"><span class="badge bN">ΝΥ</span></button>
+        <button class="shiftBtn" data-shift="AD" type="button"><span class="badge bAD">ΑΔ</span></button>
+        <button class="shiftBtn" data-shift="R" type="button"><span class="badge bR">Ρ</span></button>
+      </div>
+
+      <div class="copyRow">
+        <label>Κύκλος</label>
+        <select id="cycleLen">
+          <option value="5" selected>5 ημερών</option>
+          <option value="10">10 ημερών</option>
+        </select>
+        <label>Αντιγραφή σε</label>
+        <select id="copyRange">
+          <option value="1" selected>Μήνα</option>
+          <option value="3">3 μήνες</option>
+          <option value="6">6 μήνες</option>
+          <option value="12">Έτος</option>
+        </select>
+        <button id="copyBtn" type="button">Αντιγραφή κύκλου</button>
+        <button id="clearMonthBtn" type="button">Σβήσιμο μήνα</button>
+      </div>
+
+      <div class="weekdays">
+        <div>Δε</div><div>Τρ</div><div>Τε</div><div>Πε</div><div>Πα</div><div>Σα</div><div>Κυ</div>
+      </div>
+      <div id="calGrid" class="calGrid"></div>
+
+      <div class="smallInfo">
+        Νύχτες (<b id="sumNights">0</b>) &nbsp; • &nbsp;
+        Πενθήμερα (<b id="sumFivedays">0</b>)
+      </div>
+    </section>
+
+
+    <section class="panel panel-slip" id="printSlip">
+      <h2>Εκκαθαριστικό</h2>
+
+      <div class="slipBlock">
+        <div class="slipHead">Αποδοχές</div>
+        <div class="line"><span>Βασικός μισθός</span><b><span id="slipBase">0,00</span> €</b></div>
+        <div class="line"><span>Επίδομα ιδιαίτερων καθηκόντων</span><b><span id="slipDuty">0,00</span> €</b></div>
+        <div class="line"><span>Επίδομα τέκνων</span><b><span id="slipChild">0,00</span> €</b></div>
+        <div class="line"><span>Παραμεθόριος</span><b><span id="slipBorder">0,00</span> €</b></div>
+        <div class="total total-green">
+          <span>ΣΥΝΟΛΟ ΑΠΟΔΟΧΩΝ</span>
+          <b><span id="slipGross">0,00</span> €</b>
+        </div>
+      </div>
+
+      <div class="slipBlock">
+        <div class="slipHead">Κρατήσεις - Φορολογία</div>
+        <div class="line"><span>ΤΠΔΥ</span><b><span id="slipTpdy">0,00</span> €</b></div>
+        <div class="line"><span>ΜΤΠΥ</span><b><span id="slipMtpy">0,00</span> €</b></div>
+        <div class="line" id="slipMtpyEntryRow" style="display:none"><span>Δικαίωμα εγγραφής ΜΤΠΥ (1/12)</span><b><span id="slipMtpyEntry">0,00</span> €</b></div>
+        <div class="line"><span>ΤΕΑΔΥ</span><b><span id="slipTeady">0,00</span> €</b></div>
+        <div class="line"><span>Υγειονομική</span><b><span id="slipHealth">0,00</span> €</b></div>
+        <div class="line"><span>ΕΦΚΑ σύνταξη</span><b><span id="slipEfka">0,00</span> €</b></div>
+        <div class="line"><span>Ανεργία</span><b><span id="slipUnemp">0,00</span> €</b></div>
+        <div class="line"><span>Εισφορά ΠΟΥΕΦ</span><b><span id="slipPoyef">4,00</span> €</b></div>
+        <div class="line"><span>Αναγνώριση 5ετίας</span><b><span id="slipFiveYears">0,00</span> €</b></div>
+        <div class="line"><span>Λοιπές κρατήσεις</span><b><span id="slipOther">0,00</span> €</b></div>
+        <div class="line"><span>Φόρος κύριου μισθού</span><b><span id="slipTax">0,00</span> €</b></div>
+        <div class="line"><span>Κρατήσεις κύριου μισθού</span><b><span id="slipBaseDed">0,00</span> €</b></div>
+        <div class="line"><span>Κρατήσεις + φόρος νυχτών/5ημέρων</span><b><span id="slipExtrasDed">0,00</span> €</b></div>
+        <div class="total total-red">
+          <span>ΓΕΝΙΚΟ ΣΥΝΟΛΟ ΚΡΑΤΗΣΕΩΝ</span>
+          <b><span id="slipDed">0,00</span> €</b>
+        </div>
+
+      <div class="slipBlock">
+        <div class="slipHead">Νύχτες - 5μερα με κρατήσεις</div>
+        <div class="line"><span>Νυχτερινά μικτά</span><b><span id="slipNightGross">0,00</span> €</b></div>
+        <div class="line"><span>Κρατήσεις νυχτερινών</span><b><span id="slipNightDedTax">0,00</span> €</b></div>
+        <div class="line"><span>Καθαρά νυχτερινά</span><b><span id="slipNightNet">0,00</span> €</b></div>
+        <div class="line"><span>5μερα μικτά</span><b><span id="slipFiveGross">0,00</span> €</b></div>
+        <div class="line"><span>Κρατήσεις 5μέρων</span><b><span id="slipFiveDedTax">0,00</span> €</b></div>
+        <div class="line"><span>Καθαρά 5μερα</span><b><span id="slipFiveNet">0,00</span> €</b></div>
+        <div class="total total-green">
+          <span>ΚΑΘΑΡΟ ΝΥΧΤΕΣ - 5ΜΕΡΑ</span>
+          <b><span id="slipExtrasNet">0,00</span> €</b>
+        </div>
+      </div>
+
+      <div class="total total-blue slipFinal">
+        <span>ΠΛΗΡΩΤΕΟ ΠΟΣΟ</span>
+        <b><span id="slipNet">0,00</span> €</b>
+      </div>
+    </section>
+
+
+    <footer class="footer">
+      <div>Κατασκευή Κερμανίδης Μερκούριος — <a href="mailto:merkos1969@gmail.com">merkos1969@gmail.com</a></div>
+      <div style="margin-top:6px"><a href="./eidiko_misthologio_kat_g.xlsx" download>Excel – Νέα Πρόταση Οικονομικών ΥΕΦΚΚ</a></div>
+    </footer>
+  </div>
+
+  <script>
+/* Embedded data.js */
+window.PAY_TABLE = {"ranges":[{"step":"1 (ΦΡΟΥΡΟΣ)","from":0.0,"to":3.0,"label":"0-3(ΦΡΟΥΡΟΣ)"},{"step":"2 (ΦΡΟΥΡΟΣ)","from":3.0,"to":5.0,"label":"3-5(ΦΡΟΥΡΟΣ)"},{"step":"3 (ΦΡΟΥΡΟΣ)","from":5.0,"to":7.0,"label":"5-7(ΦΡΟΥΡΟΣ)"},{"step":"4 (ΦΡΟΥΡΟΣ)","from":7.0,"to":9.0,"label":"7-9(ΦΡΟΥΡΟΣ)"},{"step":"5 (ΦΡΟΥΡΟΣ)","from":9.0,"to":10.0,"label":"9-10(ΦΡΟΥΡΟΣ)"},{"step":"5 (ΥΠΑΡΧ Β)","from":10.0,"to":11.0,"label":"10-11(ΥΠΑΡΧ Β)"},{"step":"6 (ΥΠΑΡΧ Β)","from":11.0,"to":13.0,"label":"11-13(ΥΠΑΡΧ Β)"},{"step":"7 (ΥΠΑΡΧ Β)","from":13.0,"to":15.0,"label":"13-15(ΥΠΑΡΧ Β)"},{"step":"8 (ΥΠΑΡΧ Β)","from":15.0,"to":17.0,"label":"15-17(ΥΠΑΡΧ Β)"},{"step":"9 (ΥΠΑΡΧ Β)","from":17.0,"to":19.0,"label":"17-19(ΥΠΑΡΧ Β)"},{"step":"10 (ΥΠΑΡΧ Β)","from":19.0,"to":20.0,"label":"19-20(ΥΠΑΡΧ Β)"},{"step":"10 (ΥΠΑΡΧ Α)","from":20.0,"to":21.0,"label":"20-21(ΥΠΑΡΧ Α)"},{"step":"11 (ΥΠΑΡΧ Α)","from":21.0,"to":23.0,"label":"21-23(ΥΠΑΡΧ Α)"},{"step":"12 (ΥΠΑΡΧ Α)","from":23.0,"to":25.0,"label":"23-25(ΥΠΑΡΧ Α)"},{"step":"13 (ΥΠΑΡΧ Α)","from":25.0,"to":27.0,"label":"25-27(ΥΠΑΡΧ Α)"},{"step":"14 (ΥΠΑΡΧ Α)","from":27.0,"to":28.0,"label":"27-28(ΥΠΑΡΧ Α)"},{"step":"14 (ΑΡΧΙΦΥΛΑΚΑΣ)","from":28.0,"to":29.0,"label":"28-29(ΑΡΧΙΦΥΛΑΚΑΣ)"},{"step":"15 (ΑΡΧΙΦΥΛΑΚΑΣ)","from":29.0,"to":31.0,"label":"29-31(ΑΡΧΙΦΥΛΑΚΑΣ)"},{"step":"16 (ΑΡΧΙΦΥΛΑΚΑΣ)","from":31.0,"to":33.0,"label":"31-33(ΑΡΧΙΦΥΛΑΚΑΣ)"},{"step":"17 (ΑΡΧΙΦΥΛΑΚΑΣ)","from":33.0,"to":35.0,"label":"33-35(ΑΡΧΙΦΥΛΑΚΑΣ)"},{"step":"18 (ΑΡΧΙΦΥΛΑΚΑΣ)","from":35.0,"to":37.0,"label":"35-37(ΑΡΧΙΦΥΛΑΚΑΣ)"},{"step":"19 (ΑΡΧΙΦΥΛΑΚΑΣ)","from":37.0,"to":39.0,"label":"37-39(ΑΡΧΙΦΥΛΑΚΑΣ)"},{"step":"20 (ΑΡΧΙΦΥΛΑΚΑΣ)","from":39.0,"to":999.0,"label":"39-40+(ΑΡΧΙΦΥΛΑΚΑΣ)"}],"byStep":{"1 (ΦΡΟΥΡΟΣ)":{"Άγαμος":{"base":1162.0,"duty":205.0,"child":0.0,"total":1367.0,"baseTable":1100.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"Έγγαμος χωρίς παιδιά":{"base":1162.0,"duty":275.0,"child":0.0,"total":1437.0,"baseTable":1100.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"1 παιδί":{"base":1162.0,"duty":335.0,"child":70.0,"total":1567.0,"baseTable":1100.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"2 παιδιά":{"base":1162.0,"duty":335.0,"child":120.0,"total":1617.0,"baseTable":1100.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"3 παιδιά":{"base":1162.0,"duty":335.0,"child":170.0,"total":1667.0,"baseTable":1100.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"4 παιδιά":{"base":1162.0,"duty":335.0,"child":220.0,"total":1717.0,"baseTable":1100.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"}},"2 (ΦΡΟΥΡΟΣ)":{"Άγαμος":{"base":1223.2,"duty":205.0,"child":0.0,"total":1428.2,"baseTable":1160.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"Έγγαμος χωρίς παιδιά":{"base":1223.2,"duty":275.0,"child":0.0,"total":1498.2,"baseTable":1160.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"1 παιδί":{"base":1223.2,"duty":335.0,"child":70.0,"total":1628.2,"baseTable":1160.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"2 παιδιά":{"base":1223.2,"duty":335.0,"child":120.0,"total":1678.2,"baseTable":1160.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"3 παιδιά":{"base":1223.2,"duty":335.0,"child":170.0,"total":1728.2,"baseTable":1160.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"4 παιδιά":{"base":1223.2,"duty":335.0,"child":220.0,"total":1778.2,"baseTable":1160.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"}},"3 (ΦΡΟΥΡΟΣ)":{"Άγαμος":{"base":1258.9,"duty":205.0,"child":0.0,"total":1463.9,"baseTable":1195.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"Έγγαμος χωρίς παιδιά":{"base":1258.9,"duty":275.0,"child":0.0,"total":1533.9,"baseTable":1195.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"1 παιδί":{"base":1258.9,"duty":335.0,"child":70.0,"total":1663.9,"baseTable":1195.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"2 παιδιά":{"base":1258.9,"duty":335.0,"child":120.0,"total":1713.9,"baseTable":1195.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"3 παιδιά":{"base":1258.9,"duty":335.0,"child":170.0,"total":1763.9,"baseTable":1195.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"4 παιδιά":{"base":1258.9,"duty":335.0,"child":220.0,"total":1813.9,"baseTable":1195.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"}},"4 (ΦΡΟΥΡΟΣ)":{"Άγαμος":{"base":1295.6200000000001,"duty":205.0,"child":0.0,"total":1500.6200000000001,"baseTable":1231.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"Έγγαμος χωρίς παιδιά":{"base":1295.6200000000001,"duty":275.0,"child":0.0,"total":1570.6200000000001,"baseTable":1231.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"1 παιδί":{"base":1295.6200000000001,"duty":335.0,"child":70.0,"total":1700.6200000000001,"baseTable":1231.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"2 παιδιά":{"base":1295.6200000000001,"duty":335.0,"child":120.0,"total":1750.6200000000001,"baseTable":1231.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"3 παιδιά":{"base":1295.6200000000001,"duty":335.0,"child":170.0,"total":1800.6200000000001,"baseTable":1231.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"4 παιδιά":{"base":1295.6200000000001,"duty":335.0,"child":220.0,"total":1850.6200000000001,"baseTable":1231.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"}},"5 (ΦΡΟΥΡΟΣ)":{"Άγαμος":{"base":1333.3600000000001,"duty":205.0,"child":0.0,"total":1538.3600000000001,"baseTable":1268.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"Έγγαμος χωρίς παιδιά":{"base":1333.3600000000001,"duty":275.0,"child":0.0,"total":1608.3600000000001,"baseTable":1268.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"1 παιδί":{"base":1333.3600000000001,"duty":335.0,"child":70.0,"total":1738.3600000000001,"baseTable":1268.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"2 παιδιά":{"base":1333.3600000000001,"duty":335.0,"child":120.0,"total":1788.3600000000001,"baseTable":1268.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"3 παιδιά":{"base":1333.3600000000001,"duty":335.0,"child":170.0,"total":1838.3600000000001,"baseTable":1268.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"},"4 παιδιά":{"base":1333.3600000000001,"duty":335.0,"child":220.0,"total":1888.3600000000001,"baseTable":1268.0,"coefficient":1.02,"increase":40.0,"category":"Δ΄"}},"5 (ΥΠΑΡΧ Β)":{"Άγαμος":{"base":1365.61,"duty":155.0,"child":0.0,"total":1520.61,"baseTable":1287.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1365.61,"duty":225.0,"child":0.0,"total":1590.61,"baseTable":1287.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1365.61,"duty":285.0,"child":70.0,"total":1720.61,"baseTable":1287.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1365.61,"duty":285.0,"child":120.0,"total":1770.61,"baseTable":1287.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1365.61,"duty":285.0,"child":170.0,"total":1820.61,"baseTable":1287.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1365.61,"duty":285.0,"child":220.0,"total":1870.61,"baseTable":1287.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"}},"6 (ΥΠΑΡΧ Β)":{"Άγαμος":{"base":1411.96,"duty":155.0,"child":0.0,"total":1566.96,"baseTable":1332.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1411.96,"duty":225.0,"child":0.0,"total":1636.96,"baseTable":1332.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1411.96,"duty":285.0,"child":70.0,"total":1766.96,"baseTable":1332.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1411.96,"duty":285.0,"child":120.0,"total":1816.96,"baseTable":1332.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1411.96,"duty":285.0,"child":170.0,"total":1866.96,"baseTable":1332.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1411.96,"duty":285.0,"child":220.0,"total":1916.96,"baseTable":1332.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"}},"7 (ΥΠΑΡΧ Β)":{"Άγαμος":{"base":1461.4,"duty":155.0,"child":0.0,"total":1616.4,"baseTable":1380.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1461.4,"duty":225.0,"child":0.0,"total":1686.4,"baseTable":1380.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1461.4,"duty":285.0,"child":70.0,"total":1816.4,"baseTable":1380.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1461.4,"duty":285.0,"child":120.0,"total":1866.4,"baseTable":1380.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1461.4,"duty":285.0,"child":170.0,"total":1916.4,"baseTable":1380.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1461.4,"duty":285.0,"child":220.0,"total":1966.4,"baseTable":1380.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"}},"8 (ΥΠΑΡΧ Β)":{"Άγαμος":{"base":1532.47,"duty":155.0,"child":0.0,"total":1687.47,"baseTable":1449.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1532.47,"duty":225.0,"child":0.0,"total":1757.47,"baseTable":1449.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1532.47,"duty":285.0,"child":70.0,"total":1887.47,"baseTable":1449.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1532.47,"duty":285.0,"child":120.0,"total":1937.47,"baseTable":1449.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1532.47,"duty":285.0,"child":170.0,"total":1987.47,"baseTable":1449.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1532.47,"duty":285.0,"child":220.0,"total":2037.47,"baseTable":1449.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"}},"9 (ΥΠΑΡΧ Β)":{"Άγαμος":{"base":1606.63,"duty":155.0,"child":0.0,"total":1761.63,"baseTable":1521.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1606.63,"duty":225.0,"child":0.0,"total":1831.63,"baseTable":1521.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1606.63,"duty":285.0,"child":70.0,"total":1961.63,"baseTable":1521.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1606.63,"duty":285.0,"child":120.0,"total":2011.63,"baseTable":1521.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1606.63,"duty":285.0,"child":170.0,"total":2061.63,"baseTable":1521.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1606.63,"duty":285.0,"child":220.0,"total":2111.63,"baseTable":1521.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"}},"10 (ΥΠΑΡΧ Β)":{"Άγαμος":{"base":1688.0,"duty":155.0,"child":0.0,"total":1843.0,"baseTable":1600.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1688.0,"duty":225.0,"child":0.0,"total":1913.0,"baseTable":1600.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1688.0,"duty":285.0,"child":70.0,"total":2043.0,"baseTable":1600.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1688.0,"duty":285.0,"child":120.0,"total":2093.0,"baseTable":1600.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1688.0,"duty":285.0,"child":170.0,"total":2143.0,"baseTable":1600.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1688.0,"duty":285.0,"child":220.0,"total":2193.0,"baseTable":1600.0,"coefficient":1.03,"increase":40.0,"category":"Γ΄"}},"10 (ΥΠΑΡΧ Α)":{"Άγαμος":{"base":1704.0,"duty":180.0,"child":0.0,"total":1884.0,"baseTable":1600.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1704.0,"duty":250.0,"child":0.0,"total":1954.0,"baseTable":1600.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1704.0,"duty":310.0,"child":70.0,"total":2084.0,"baseTable":1600.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1704.0,"duty":310.0,"child":120.0,"total":2134.0,"baseTable":1600.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1704.0,"duty":310.0,"child":170.0,"total":2184.0,"baseTable":1600.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1704.0,"duty":310.0,"child":220.0,"total":2234.0,"baseTable":1600.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"}},"11 (ΥΠΑΡΧ Α)":{"Άγαμος":{"base":1762.24,"duty":180.0,"child":0.0,"total":1942.24,"baseTable":1656.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1762.24,"duty":250.0,"child":0.0,"total":2012.24,"baseTable":1656.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1762.24,"duty":310.0,"child":70.0,"total":2142.24,"baseTable":1656.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1762.24,"duty":310.0,"child":120.0,"total":2192.24,"baseTable":1656.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1762.24,"duty":310.0,"child":170.0,"total":2242.24,"baseTable":1656.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1762.24,"duty":310.0,"child":220.0,"total":2292.24,"baseTable":1656.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"}},"12 (ΥΠΑΡΧ Α)":{"Άγαμος":{"base":1822.5600000000002,"duty":180.0,"child":0.0,"total":2002.5600000000002,"baseTable":1714.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1822.5600000000002,"duty":250.0,"child":0.0,"total":2072.5600000000004,"baseTable":1714.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1822.5600000000002,"duty":310.0,"child":70.0,"total":2202.5600000000004,"baseTable":1714.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1822.5600000000002,"duty":310.0,"child":120.0,"total":2252.5600000000004,"baseTable":1714.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1822.5600000000002,"duty":310.0,"child":170.0,"total":2302.5600000000004,"baseTable":1714.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1822.5600000000002,"duty":310.0,"child":220.0,"total":2352.5600000000004,"baseTable":1714.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"}},"13 (ΥΠΑΡΧ Α)":{"Άγαμος":{"base":1884.96,"duty":180.0,"child":0.0,"total":2064.96,"baseTable":1774.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1884.96,"duty":250.0,"child":0.0,"total":2134.96,"baseTable":1774.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1884.96,"duty":310.0,"child":70.0,"total":2264.96,"baseTable":1774.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1884.96,"duty":310.0,"child":120.0,"total":2314.96,"baseTable":1774.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1884.96,"duty":310.0,"child":170.0,"total":2364.96,"baseTable":1774.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1884.96,"duty":310.0,"child":220.0,"total":2414.96,"baseTable":1774.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"}},"14 (ΥΠΑΡΧ Α)":{"Άγαμος":{"base":1949.44,"duty":180.0,"child":0.0,"total":2129.44,"baseTable":1836.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":1949.44,"duty":250.0,"child":0.0,"total":2199.44,"baseTable":1836.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":1949.44,"duty":310.0,"child":70.0,"total":2329.44,"baseTable":1836.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":1949.44,"duty":310.0,"child":120.0,"total":2379.44,"baseTable":1836.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":1949.44,"duty":310.0,"child":170.0,"total":2429.44,"baseTable":1836.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":1949.44,"duty":310.0,"child":220.0,"total":2479.44,"baseTable":1836.0,"coefficient":1.04,"increase":40.0,"category":"Γ΄"}},"14 (ΑΡΧΙΦΥΛΑΚΑΣ)":{"Άγαμος":{"base":2004.5200000000002,"duty":190.0,"child":0.0,"total":2194.5200000000004,"baseTable":1836.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":2004.5200000000002,"duty":260.0,"child":0.0,"total":2264.5200000000004,"baseTable":1836.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":2004.5200000000002,"duty":320.0,"child":70.0,"total":2394.5200000000004,"baseTable":1836.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":2004.5200000000002,"duty":320.0,"child":120.0,"total":2444.5200000000004,"baseTable":1836.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":2004.5200000000002,"duty":320.0,"child":170.0,"total":2494.5200000000004,"baseTable":1836.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":2004.5200000000002,"duty":320.0,"child":220.0,"total":2544.5200000000004,"baseTable":1836.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"}},"15 (ΑΡΧΙΦΥΛΑΚΑΣ)":{"Άγαμος":{"base":2073.0,"duty":190.0,"child":0.0,"total":2263.0,"baseTable":1900.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":2073.0,"duty":260.0,"child":0.0,"total":2333.0,"baseTable":1900.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":2073.0,"duty":320.0,"child":70.0,"total":2463.0,"baseTable":1900.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":2073.0,"duty":320.0,"child":120.0,"total":2513.0,"baseTable":1900.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":2073.0,"duty":320.0,"child":170.0,"total":2563.0,"baseTable":1900.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":2073.0,"duty":320.0,"child":220.0,"total":2613.0,"baseTable":1900.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"}},"16 (ΑΡΧΙΦΥΛΑΚΑΣ)":{"Άγαμος":{"base":2144.69,"duty":190.0,"child":0.0,"total":2334.69,"baseTable":1967.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":2144.69,"duty":260.0,"child":0.0,"total":2404.69,"baseTable":1967.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":2144.69,"duty":320.0,"child":70.0,"total":2534.69,"baseTable":1967.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":2144.69,"duty":320.0,"child":120.0,"total":2584.69,"baseTable":1967.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":2144.69,"duty":320.0,"child":170.0,"total":2634.69,"baseTable":1967.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":2144.69,"duty":320.0,"child":220.0,"total":2684.69,"baseTable":1967.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"}},"17 (ΑΡΧΙΦΥΛΑΚΑΣ)":{"Άγαμος":{"base":2218.52,"duty":190.0,"child":0.0,"total":2408.52,"baseTable":2036.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":2218.52,"duty":260.0,"child":0.0,"total":2478.52,"baseTable":2036.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":2218.52,"duty":320.0,"child":70.0,"total":2608.52,"baseTable":2036.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":2218.52,"duty":320.0,"child":120.0,"total":2658.52,"baseTable":2036.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":2218.52,"duty":320.0,"child":170.0,"total":2708.52,"baseTable":2036.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":2218.52,"duty":320.0,"child":220.0,"total":2758.52,"baseTable":2036.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"}},"18 (ΑΡΧΙΦΥΛΑΚΑΣ)":{"Άγαμος":{"base":2294.4900000000002,"duty":190.0,"child":0.0,"total":2484.4900000000002,"baseTable":2107.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":2294.4900000000002,"duty":260.0,"child":0.0,"total":2554.4900000000002,"baseTable":2107.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":2294.4900000000002,"duty":320.0,"child":70.0,"total":2684.4900000000002,"baseTable":2107.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":2294.4900000000002,"duty":320.0,"child":120.0,"total":2734.4900000000002,"baseTable":2107.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":2294.4900000000002,"duty":320.0,"child":170.0,"total":2784.4900000000002,"baseTable":2107.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":2294.4900000000002,"duty":320.0,"child":220.0,"total":2834.4900000000002,"baseTable":2107.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"}},"19 (ΑΡΧΙΦΥΛΑΚΑΣ)":{"Άγαμος":{"base":2339.4300000000003,"duty":190.0,"child":0.0,"total":2529.4300000000003,"baseTable":2149.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":2339.4300000000003,"duty":260.0,"child":0.0,"total":2599.4300000000003,"baseTable":2149.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":2339.4300000000003,"duty":320.0,"child":70.0,"total":2729.4300000000003,"baseTable":2149.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":2339.4300000000003,"duty":320.0,"child":120.0,"total":2779.4300000000003,"baseTable":2149.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":2339.4300000000003,"duty":320.0,"child":170.0,"total":2829.4300000000003,"baseTable":2149.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":2339.4300000000003,"duty":320.0,"child":220.0,"total":2879.4300000000003,"baseTable":2149.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"}},"20 (ΑΡΧΙΦΥΛΑΚΑΣ)":{"Άγαμος":{"base":2385.44,"duty":190.0,"child":0.0,"total":2575.44,"baseTable":2192.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"Έγγαμος χωρίς παιδιά":{"base":2385.44,"duty":260.0,"child":0.0,"total":2645.44,"baseTable":2192.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"1 παιδί":{"base":2385.44,"duty":320.0,"child":70.0,"total":2775.44,"baseTable":2192.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"2 παιδιά":{"base":2385.44,"duty":320.0,"child":120.0,"total":2825.44,"baseTable":2192.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"3 παιδιά":{"base":2385.44,"duty":320.0,"child":170.0,"total":2875.44,"baseTable":2192.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"},"4 παιδιά":{"base":2385.44,"duty":320.0,"child":220.0,"total":2925.44,"baseTable":2192.0,"coefficient":1.07,"increase":40.0,"category":"Γ΄"}}}};
+</script>
+<script>
+/* Embedded app.js */
+(function(){
+  const $ = id => document.getElementById(id);
+  const fmt = n => (Math.round((Number(n)||0)*100)/100).toFixed(2).replace('.', ',');
+  const LS = 'eidiko_v22_state';
+
+  let selectedShift = 'P';
+  let calYear, calMonth;
+  let shifts = {}; // ISO -> P/A/N/AD/R/PN
+  let nightCountSource = 'calendar'; // 'manual' or 'calendar' 
+
+  function todayISO(){
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  function iso(y,m,d){
+    return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  }
+
+  function fromIso(s){
+    return new Date(s + 'T00:00:00');
+  }
+
+  function yearsBetween(a, b){
+    const d1 = new Date(a), d2 = new Date(b);
+    if (isNaN(d1) || isNaN(d2)) return null;
+    return (d2 - d1) / (365.25 * 24 * 3600 * 1000);
+  }
+
+  function categoryKey(){
+    const fam = $('family').value;
+    const kids = Math.min(4, Number($('kids').value || 0));
+    if (fam === 'single') return 'Άγαμος';
+    if (kids === 0) return 'Έγγαμος χωρίς παιδιά';
+    if (kids === 1) return '1 παιδί';
+    return `${kids} παιδιά`;
+  }
+
+  function stepForYears(y){
+    const R = window.PAY_TABLE.ranges || [];
+    for (const r of R){
+      if (y >= r.from && y < r.to) return r;
+    }
+    return R.length ? R[R.length - 1] : null;
+  }
+
+  function ageYears(birth, calc){
+    const d1 = new Date(birth), d2 = new Date(calc);
+    if (isNaN(d1) || isNaN(d2)) return null;
+    let age = d2.getFullYear() - d1.getFullYear();
+    const m = d2.getMonth() - d1.getMonth();
+    if (m < 0 || (m === 0 && d2.getDate() < d1.getDate())) age--;
+    return age;
+  }
+
+  function taxRatesForKids(kids){
+    const calc = $('calcDate')?.value || todayISO();
+    const birth = $('birthDate')?.value || '';
+    const age = ageYears(birth, calc);
+    const k = Math.max(0, Math.min(6, Number(kids) || 0));
+
+    const under25 = [
+      [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+      [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00],
+      [0.26, 0.24, 0.22, 0.20, 0.18, 0.16, 0.14],
+      [0.34, 0.34, 0.34, 0.34, 0.34, 0.34, 0.34],
+      [0.39, 0.39, 0.39, 0.39, 0.39, 0.39, 0.39],
+      [0.44, 0.44, 0.44, 0.44, 0.44, 0.44, 0.44]
+    ];
+
+    const age26to30 = [
+      [0.09, 0.09, 0.09, 0.09, 0.00, 0.00, 0.00],
+      [0.09, 0.09, 0.09, 0.09, 0.00, 0.00, 0.00],
+      [0.26, 0.24, 0.22, 0.20, 0.18, 0.16, 0.14],
+      [0.34, 0.34, 0.34, 0.34, 0.34, 0.34, 0.34],
+      [0.39, 0.39, 0.39, 0.39, 0.39, 0.39, 0.39],
+      [0.44, 0.44, 0.44, 0.44, 0.44, 0.44, 0.44]
+    ];
+
+    const over30 = [
+      [0.09, 0.09, 0.09, 0.09, 0.00, 0.00, 0.00],
+      [0.20, 0.18, 0.16, 0.09, 0.00, 0.00, 0.00],
+      [0.26, 0.24, 0.22, 0.20, 0.18, 0.16, 0.14],
+      [0.34, 0.34, 0.34, 0.34, 0.34, 0.34, 0.34],
+      [0.39, 0.39, 0.39, 0.39, 0.39, 0.39, 0.39],
+      [0.44, 0.44, 0.44, 0.44, 0.44, 0.44, 0.44]
+    ];
+
+    if (age != null && age <= 25) return under25.map(row => row[k]);
+    if (age != null && age <= 30) return age26to30.map(row => row[k]);
+    return over30.map(row => row[k]);
+  }
+
+  function taxCreditBase(kids){
+    if (kids <= 0) return 777;
+    if (kids === 1) return 900;
+    if (kids === 2) return 1120;
+    if (kids === 3) return 1340;
+    if (kids === 4) return 1580;
+    if (kids === 5) return 1780;
+    return 1780 + (kids - 5) * 220;
+  }
+
+  function progressiveTax(annualTaxable, kids){
+    const rates = taxRatesForKids(kids);
+    const bounds = [10000,20000,30000,40000,60000,Infinity];
+    let prev = 0, tax = 0;
+    for (let i=0; i<bounds.length; i++){
+      const upTo = bounds[i];
+      const slice = Math.max(0, Math.min(annualTaxable, upTo) - prev);
+      tax += slice * rates[i];
+      prev = upTo;
+      if (annualTaxable <= upTo) break;
+    }
+    let credit = taxCreditBase(kids);
+    if (annualTaxable > 12000){
+      // Η μείωση της έκπτωσης γίνεται αναλογικά: 20 € ανά 1.000 €
+      // επιπλέον εισοδήματος, δηλαδή 2% για κάθε ευρώ πάνω από τις 12.000 €.
+      credit = Math.max(0, credit - (annualTaxable - 12000) * 0.02);
+    }
+    return {taxBeforeCredit: tax, credit, finalTax: Math.max(0, tax - credit), rates};
+  }
+
+  function renderTaxBreakdown(annualTaxable, taxInfo){
+    const bounds = [10000, 20000, 30000, 40000, 60000, Infinity];
+    const labels = ['0–10.000 €', '10.000–20.000 €', '20.000–30.000 €', '30.000–40.000 €', '40.000–60.000 €', 'Άνω των 60.000 €'];
+    let previous = 0;
+    const rows = bounds.map((bound, i) => {
+      const upper = Number.isFinite(bound) ? bound : annualTaxable;
+      const taxableSlice = Math.max(0, Math.min(annualTaxable, upper) - previous);
+      const rate = taxInfo.rates[i] || 0;
+      const tax = taxableSlice * rate;
+      previous = Number.isFinite(bound) ? bound : previous;
+      return `<tr><td>${labels[i]}</td><td>${fmt(taxableSlice)} €</td><td>${(rate * 100).toLocaleString('el-GR', {maximumFractionDigits:2})}%</td><td>${fmt(tax)} €</td></tr>`;
+    }).join('');
+    const monthly = taxInfo.finalTax / 12;
+    const set = (id, value) => { const el = $(id); if (el) el.textContent = fmt(value); };
+    set('taxDetailAnnual', annualTaxable);
+    set('taxDetailInitial', taxInfo.taxBeforeCredit);
+    set('taxDetailCredit', taxInfo.credit);
+    set('taxDetailFinal', taxInfo.finalTax);
+    set('taxDetailMonthly', monthly);
+    const body = $('taxDetailRows');
+    if (body) body.innerHTML = rows;
+  }
+
+  function compute(){
+    const calc = $('calcDate').value || todayISO();
+    const hire = $('hireDate').value || '2000-07-20';
+    const y = yearsBetween(hire, calc);
+    const priorMonths = Math.max(0, Math.floor(Number($('preServiceMonths')?.value || 0)));
+    const salaryYears = y == null ? null : y + (priorMonths / 12);
+    $('years').value = y == null ? '-' : y.toFixed(2).replace('.', ',');
+    if ($('gradeYears')) $('gradeYears').value = y == null ? '-' : y.toFixed(2).replace('.', ',');
+    if ($('salaryYears')) $('salaryYears').value = salaryYears == null ? '-' : salaryYears.toFixed(2).replace('.', ',');
+    const stepRec = stepForYears(salaryYears == null ? 0 : salaryYears);
+    const step = stepRec ? stepRec.step : null;
+    const stepNumber = step ? (String(step).match(/^\d+/) || [''])[0] : '';
+    $('step').value = stepNumber ? `ΜΚ ${stepNumber}` : '-';
+    $('rangeLabel').value = stepRec ? `${Number(stepRec.from)}-${Number(stepRec.to)}` : '-';
+
+    // Ο βαθμός και ο συντελεστής καθορίζονται μόνο από τα έτη στην ΥΕΦΚΚ.
+    const gradeYears = y == null ? 0 : y;
+    let gradeName, coeff;
+    if (gradeYears < 10) { gradeName = 'Φρουρός'; coeff = 1.02; }
+    else if (gradeYears < 20) { gradeName = 'Υπαρχιφύλακας Β΄'; coeff = 1.03; }
+    else if (gradeYears < 28) { gradeName = 'Υπαρχιφύλακας Α΄'; coeff = 1.04; }
+    else { gradeName = 'Αρχιφύλακας'; coeff = 1.07; }
+    if ($('gradeRank')) $('gradeRank').value = y == null ? '-' : gradeName;
+
+    const cat = categoryKey();
+    const rec = (step && window.PAY_TABLE.byStep && window.PAY_TABLE.byStep[String(step)] && window.PAY_TABLE.byStep[String(step)][cat]) || {base:0,baseTable:0,coefficient:1,increase:40,duty:0,child:0,total:0};
+    // Πλήρης πίνακας βασικών Κατηγορίας Δ΄ (ΜΚ 1–20), όπως στο Excel του χρήστη.
+    const CATEGORY_D_BASES = {1:1100, 2:1160, 3:1195, 4:1231, 5:1268, 6:1306, 7:1345, 8:1385, 9:1427, 10:1469, 11:1514, 12:1559, 13:1606, 14:1654, 15:1703, 16:1755, 17:1807, 18:1861, 19:1917, 20:1975};
+    const stepNumberForBase = Number.parseInt(String(step), 10);
+    // Αν ο πραγματικός βαθμός είναι Φρουρός, κρατάμε την Κατηγορία Δ΄ ακόμη κι αν
+    // η αναγνωρισμένη προϋπηρεσία ανεβάζει το μισθολογικό ΜΚ πάνω από το ΜΚ 5.
+    const tableBase = gradeName === 'Φρουρός' && CATEGORY_D_BASES[stepNumberForBase]
+      ? CATEGORY_D_BASES[stepNumberForBase]
+      : Number(rec.baseTable ?? rec.base ?? 0);
+    const increase = Number(rec.increase ?? 40);
+    // Keep cents exactly; apply the grade coefficient to the salary-step base.
+    const base = Math.round((tableBase * coeff + increase + Number.EPSILON) * 100) / 100;
+    // Επίδομα ιδιαίτερων καθηκόντων κατηγορίας Δ΄.
+        // Επίδομα ιδιαίτερων καθηκόντων ανά βαθμό και οικογενειακή κατάσταση.
+    const isSingle = $('family').value === 'single';
+    const hasKids = Number($('kids').value || 0) > 0;
+    const dutyRates = {
+      'Φρουρός': [205, 275, 335],
+      'Υπαρχιφύλακας Β΄': [155, 225, 285],
+      'Υπαρχιφύλακας Α΄': [180, 250, 310],
+      'Αρχιφύλακας': [190, 260, 320]
+    };
+    const dutyTier = isSingle ? 0 : (hasKids ? 2 : 1);
+    const duty = (dutyRates[gradeName] || dutyRates['Φρουρός'])[dutyTier];
+    const child = Number(rec.child || 0);
+
+    const border = $('borderYes').value === 'yes' ? 130 : 0;
+
+    // Τα πενθήμερα μπορούν να καταχωρίζονται χειροκίνητα.
+    // Οι αλλαγές στο ημερολόγιο ενημερώνουν επίσης το ίδιο πεδίο αυτόματα.
+    const fiveCount = Math.max(0, Number($('fiveDaysCount').value || 0));
+    const fiveRate = Number($('fiveDaysRate').value || 46);
+    const nightCount = Number($('nightCount').value || 0);
+    const nightRate = Number($('nightRate').value || 26.5);
+
+    const fiveGross = fiveCount * fiveRate;
+    const nightGross = nightCount * nightRate;
+
+    $('basePay').textContent = fmt(base);
+    const baseFormula = $('baseFormula');
+    if (baseFormula) {
+      baseFormula.textContent = `${fmt(tableBase)} × ${coeff.toFixed(2).replace('.', ',')} + ${fmt(increase)} € = ${fmt(base)} €`;
+    }
+    $('dutyPay').textContent = fmt(duty);
+    $('childPay').textContent = fmt(child);
+
+    // Κάθε πρόσθετη εκκαθάριση έχει δύο κρατήσεις 2%: ανεργία και ΜΤΠΥ.
+    const fiveDed = fiveGross * 0.04;
+    const fiveTax = (fiveGross - fiveDed) * 0.20;
+    const fiveNet = fiveGross - fiveDed - fiveTax;
+
+    const nightDed = nightGross * 0.04; // Ανεργία 2% + ΜΤΠΥ 2%.
+    const nightTax = (nightGross - nightDed) * 0.20;
+    const nightNet = nightGross - nightDed - nightTax;
+
+    $('fiveGross').textContent = fmt(fiveGross);
+    $('fiveDed').textContent = fmt(fiveDed);
+    $('fiveTax').textContent = fmt(fiveTax);
+    $('fiveNet').textContent = fmt(fiveNet);
+
+    $('nightGross').textContent = fmt(nightGross);
+    $('nightDed').textContent = fmt(nightDed);
+    $('nightTax').textContent = fmt(nightTax);
+    $('nightNet').textContent = fmt(nightNet);
+
+    const gross = base + duty + child + border + fiveGross + nightGross;
+    $('grossTotal').textContent = fmt(gross);
+
+    
+
+const regular = base + duty + child + border;
+
+const insuranceType = $('insurance').value;
+
+// Κρατήσεις με χωριστή βάση για βασικό μισθό και επιδόματα.
+// Η εφαρμογή ακολουθεί τον πίνακα κρατήσεων που έχει δοθεί από τον χρήστη.
+const allowances = duty + child + border;
+const post93 = insuranceType === 'post93';
+const tpdyBaseAmt = base * 0.04;
+const tpdyAllowAmt = post93 ? allowances * 0.04 : 0;
+const tpdy = tpdyBaseAmt + tpdyAllowAmt;
+
+// ΜΤΠΥ: μετά το 1993 = 4,5% σε βασικό + επιδόματα.
+// πριν το 1993 = 4,5% στον βασικό + 1% στα επιδόματα.
+const mtpyBaseAmt = base * 0.045;
+const mtpyAllowAmt = allowances * (post93 ? 0.045 : 0.01);
+const mtpy = mtpyBaseAmt + mtpyAllowAmt;
+
+const teadyBaseAmt = base * 0.03;
+const teadyAllowAmt = post93 ? allowances * 0.03 : 0;
+const teady = teadyBaseAmt + teadyAllowAmt;
+const healthBaseAmt = base * 0.0205;
+const healthAllowAmt = allowances * 0.0205;
+const health = healthBaseAmt + healthAllowAmt;
+const efkaBaseAmt = base * 0.0667;
+const efkaAllowAmt = post93 ? allowances * 0.0667 : 0;
+const efka = efkaBaseAmt + efkaAllowAmt;
+const unempBaseAmt = base * 0.02;
+const unempAllowAmt = allowances * 0.02;
+const unemp = unempBaseAmt + unempAllowAmt;
+
+const fiveYears = $('fiveYearsOn').value === 'yes' ? Number($('fiveYearsAmount').value || 39.87) : 0;
+const other = Number($('otherFixed').value || 0);
+
+// Ο κύριος ΦΜΥ υπολογίζεται ΜΟΝΟ στις τακτικές αποδοχές.
+// Νυχτερινά και πενθήμερα έχουν χωριστή παρακράτηση 20% πιο κάτω.
+const monthlyTaxable = Math.max(0, regular - tpdy - mtpy - teady - health - efka - unemp - fiveYears - other);
+const annualTaxable = monthlyTaxable * 12;
+const dependents = Number($('dependents')?.value || 0);
+const taxInfo = progressiveTax(annualTaxable, dependents);
+renderTaxBreakdown(annualTaxable, taxInfo);
+
+$('annualTaxable').value = fmt(annualTaxable);
+$('taxCreditOut').value = fmt(taxInfo.credit);
+
+const monthlyTax = taxInfo.finalTax / 12;
+$('taxAmt').textContent = fmt(monthlyTax);
+$('taxMonthlyOut').value = fmt(monthlyTax);
+$('taxFiveBreakdown').textContent = fmt(fiveTax);
+$('taxNightBreakdown').textContent = fmt(nightTax);
+$('taxMonthTotal').textContent = fmt(monthlyTax + fiveTax + nightTax);
+$('poyefAmt').textContent = fmt(4);
+
+if ($('tpdyAmt')) $('tpdyAmt').textContent = fmt(tpdy);
+if ($('mtpyAmt')) $('mtpyAmt').textContent = fmt(mtpy);
+if ($('teadyAmt')) $('teadyAmt').textContent = fmt(teady);
+if ($('healthAmt')) $('healthAmt').textContent = fmt(health);
+if ($('efkaAmt')) $('efkaAmt').textContent = fmt(efka);
+if ($('unempAmt')) $('unempAmt').textContent = fmt(unemp);
+// Αναλυτικός πίνακας: βάση βασικού μισθού και βάση επιδομάτων.
+const setIf = (id, value) => { const el = $(id); if (el) el.textContent = value === null ? '—' : fmt(value); };
+setIf('tpdyBase', tpdyBaseAmt); setIf('tpdyAllow', post93 ? tpdyAllowAmt : null);
+setIf('mtpyBase', mtpyBaseAmt); setIf('mtpyAllow', mtpyAllowAmt);
+setIf('teadyBase', teadyBaseAmt); setIf('teadyAllow', post93 ? teadyAllowAmt : null);
+setIf('healthBase', healthBaseAmt); setIf('healthAllow', healthAllowAmt);
+setIf('efkaBase', efkaBaseAmt); setIf('efkaAllow', post93 ? efkaAllowAmt : null);
+setIf('unempBase', unempBaseAmt); setIf('unempAllow', unempAllowAmt);
+setIf('dedBaseTotal', tpdyBaseAmt + mtpyBaseAmt + teadyBaseAmt + healthBaseAmt + efkaBaseAmt + unempBaseAmt);
+setIf('dedAllowTotal', tpdyAllowAmt + mtpyAllowAmt + teadyAllowAmt + healthAllowAmt + efkaAllowAmt + unempAllowAmt);
+$('fiveYearsDed').textContent = fmt(fiveYears);
+$('otherAmt').textContent = fmt(other);
+
+// Η κράτηση νεοδιόριστου ΜΤΠΥ (αν ισχύει) προστίθεται μία φορά.
+const mtpyEntryRow = $('mtpyEntryRow');
+const mtpyEntry = mtpyEntryRow && mtpyEntryRow.style.display !== 'none'
+  ? Number(String($('mtpyEntryAmt')?.textContent || '0').replace(/\./g, '').replace(',', '.')) || 0
+  : 0;
+const POYEF = 4.00;
+const baseDeductions = tpdy + mtpy + teady + health + efka + unemp + fiveYears + other + monthlyTax + POYEF + mtpyEntry;
+const extrasDeductions = fiveDed + fiveTax + nightDed + nightTax;
+const deds = baseDeductions + extrasDeductions;
+$('baseDedTotal').textContent = fmt(baseDeductions);
+$('extrasDedTotal').textContent = fmt(extrasDeductions);
+$('dedTotal').textContent = fmt(deds);
+$('netTotal').textContent = fmt(gross - deds);
+
+
+// Εκκαθαριστικό (1 σελίδα)
+if ($('slipBase')) $('slipBase').textContent = fmt(base);
+if ($('slipDuty')) $('slipDuty').textContent = fmt(duty);
+if ($('slipChild')) $('slipChild').textContent = fmt(child);
+if ($('slipBorder')) $('slipBorder').textContent = fmt(border);
+if ($('slipGross')) $('slipGross').textContent = fmt(regular);
+
+if ($('slipTpdy')) $('slipTpdy').textContent = fmt(tpdy);
+if ($('slipMtpy')) $('slipMtpy').textContent = fmt(mtpy);
+if ($('slipTeady')) $('slipTeady').textContent = fmt(teady);
+if ($('slipHealth')) $('slipHealth').textContent = fmt(health);
+if ($('slipEfka')) $('slipEfka').textContent = fmt(efka);
+if ($('slipUnemp')) $('slipUnemp').textContent = fmt(unemp);
+if ($('slipFiveYears')) $('slipFiveYears').textContent = fmt(fiveYears);
+if ($('slipOther')) $('slipOther').textContent = fmt(other);
+if ($('slipTax')) $('slipTax').textContent = fmt(monthlyTax);
+if ($('slipPoyef')) $('slipPoyef').textContent = fmt(POYEF);
+if ($('slipMtpyEntry')) $('slipMtpyEntry').textContent = fmt(mtpyEntry);
+
+const regularDeds = baseDeductions;
+if ($('slipBaseDed')) $('slipBaseDed').textContent = fmt(regularDeds);
+if ($('slipExtrasDed')) $('slipExtrasDed').textContent = fmt(extrasDeductions);
+if ($('slipDed')) $('slipDed').textContent = fmt(deds);
+
+if ($('slipNightGross')) $('slipNightGross').textContent = fmt(nightGross);
+if ($('slipNightDedTax')) $('slipNightDedTax').textContent = fmt(nightDed + nightTax);
+if ($('slipNightNet')) $('slipNightNet').textContent = fmt(nightNet);
+
+if ($('slipFiveGross')) $('slipFiveGross').textContent = fmt(fiveGross);
+if ($('slipFiveDedTax')) $('slipFiveDedTax').textContent = fmt(fiveDed + fiveTax);
+if ($('slipFiveNet')) $('slipFiveNet').textContent = fmt(fiveNet);
+
+const extrasNet = nightNet + fiveNet;
+if ($('slipExtrasNet')) $('slipExtrasNet').textContent = fmt(extrasNet);
+if ($('slipNet')) $('slipNet').textContent = fmt(gross - deds);
+
+
+
+
+    saveState();
+  }
+
+  function setShiftButtons(){
+    document.querySelectorAll('.shiftBtn[data-shift]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.shift === selectedShift);
+    });
+  }
+
+  function updateNightSourceUI(){
+    const manualBtn = $('nightManualMode');
+    const calendarBtn = $('nightCalendarMode');
+    const info = $('nightSourceInfo');
+    if (manualBtn) manualBtn.setAttribute('aria-pressed', nightCountSource === 'manual' ? 'true' : 'false');
+    if (calendarBtn) calendarBtn.setAttribute('aria-pressed', nightCountSource === 'calendar' ? 'true' : 'false');
+    if (info) info.textContent = nightCountSource === 'manual'
+      ? 'Χειροκίνητη καταχώριση. Πληκτρολόγησε τον αριθμό νυχτερινών για τον μήνα.'
+      : 'Αυτόματη ενημέρωση από τις νυχτερινές βάρδιες (ΝΥ ή ΠΡ+ΝΥ) του ημερολογίου.';
+  }
+
+  function useManualNightCount(){
+    nightCountSource = 'manual';
+    updateNightSourceUI();
+    saveState();
+  }
+
+  function useCalendarNightCount(){
+    nightCountSource = 'calendar';
+    updateCountsFromCalendar();
+    updateNightSourceUI();
+    compute();
+    saveState();
+  }
+
+  function renderCalendar(){
+    const title = new Date(calYear, calMonth - 1, 1).toLocaleString('el-GR', {month:'long', year:'numeric'});
+    $('calTitle').textContent = title.charAt(0).toUpperCase() + title.slice(1);
+
+    const grid = $('calGrid');
+    grid.innerHTML = '';
+
+    const first = new Date(calYear, calMonth - 1, 1);
+    const start = (first.getDay() + 6) % 7;
+    const dim = new Date(calYear, calMonth, 0).getDate();
+    const prevDim = new Date(calYear, calMonth - 1, 0).getDate();
+
+    for (let i=0; i<start; i++){
+      grid.appendChild(makeDay(calYear, calMonth - 1, prevDim - start + 1 + i, true));
+    }
+    for (let d=1; d<=dim; d++){
+      grid.appendChild(makeDay(calYear, calMonth, d, false));
+    }
+    const total = start + dim;
+    const rest = total <= 35 ? 35 - total : 42 - total;
+    for (let d=1; d<=rest; d++){
+      grid.appendChild(makeDay(calYear, calMonth + 1, d, true));
+    }
+
+    updateCountsFromCalendar();
+    setShiftButtons();
+    saveState();
+  }
+
+  function makeDay(y, m, d, out){
+    const date = new Date(y, m - 1, d);
+    const key = iso(date.getFullYear(), date.getMonth()+1, date.getDate());
+    const val = shifts[key] || '';
+    const dow = date.getDay();
+
+    const cell = document.createElement('div');
+    cell.className = 'day' + ((dow===0 || dow===6) ? ' weekend' : '') + (out ? ' out' : '');
+
+    const isNightBox = (val === 'N' || val === 'PN');
+    const isDutyBox = (val === 'P' || val === 'A' || val === 'N' || val === 'PN');
+    let isFiveDayBox = false;
+
+    if (dow === 5 && isNightBox) isFiveDayBox = true;
+    if ((dow === 6 || dow === 0) && isDutyBox) isFiveDayBox = true;
+
+    if (isNightBox) cell.classList.add('calendar-night');
+    if (isFiveDayBox) {
+      cell.classList.remove('calendar-night');
+      cell.classList.add('calendar-fiveday');
+    }
+
+    cell.innerHTML = '<div class="num">' + date.getDate() + '</div>';
+
+    const mark = document.createElement('div');
+    mark.className = 'mark';
+
+    if (val === 'PN'){
+      mark.innerHTML = '<div class="splitWrap"><div class="splitTop">ΠΡ</div><div class="splitBottom">ΝΥ</div></div>';
+    } else if (val) {
+      const cls = val === 'P' ? 'singleP' : val === 'A' ? 'singleA' : val === 'N' ? 'singleN' : val === 'AD' ? 'singleAD' : 'singleR';
+      const label = val === 'P' ? 'ΠΡ' : val === 'A' ? 'ΑΠ' : val === 'N' ? 'ΝΥ' : val === 'AD' ? 'ΑΔ' : 'Ρ';
+      mark.innerHTML = '<div class="' + cls + '">' + label + '</div>';
+    }
+    cell.appendChild(mark);
+
+    cell.addEventListener('click', function(){
+      applyShift(key);
+      renderCalendar();
+      $('fiveDaysCount').value = $('sumFivedays').textContent;
+      compute();
+    });
+
+    return cell;
+  }
+
+  function applyShift(key){
+    const cur = shifts[key] || '';
+    const sel = selectedShift;
+
+    if (cur === sel){
+      delete shifts[key];
+      return;
+    }
+    if (cur === 'PN'){
+      if (sel === 'P'){ shifts[key] = 'N'; return; }
+      if (sel === 'N'){ shifts[key] = 'P'; return; }
+      shifts[key] = sel;
+      return;
+    }
+    if ((cur === 'P' && sel === 'N') || (cur === 'N' && sel === 'P')){
+      shifts[key] = 'PN';
+      return;
+    }
+    shifts[key] = sel;
+  }
+
+  function updateCountsFromCalendar(){
+    let nights = 0;
+    const dim = new Date(calYear, calMonth, 0).getDate();
+
+    // Count each night shift independently. A Friday night remains a night.
+    for (let d = 1; d <= dim; d++){
+      const val = shifts[iso(calYear, calMonth, d)] || '';
+      if (val === 'N' || val === 'PN') nights += 1;
+    }
+
+    // Count only actual five-day periods entered in the calendar.
+    // A period is identified by its Saturday date. Count it once if a
+    // qualifying shift exists on Friday night, Saturday, or Sunday.
+    // This also includes periods crossing a month boundary (e.g. Sunday 1).
+    const fiveDayPeriods = new Set();
+    for (let d = 1; d <= dim; d++){
+      const date = new Date(calYear, calMonth - 1, d);
+      const dow = date.getDay();
+      const val = shifts[iso(calYear, calMonth, d)] || '';
+      let anchor = null;
+
+      if (dow === 5 && (val === 'N' || val === 'PN')) {
+        anchor = new Date(calYear, calMonth - 1, d + 1); // Friday night -> Saturday
+      } else if (dow === 6 && ['P','A','N','PN'].includes(val)) {
+        anchor = new Date(calYear, calMonth - 1, d); // Saturday duty
+      } else if (dow === 0 && ['P','A','N','PN'].includes(val)) {
+        anchor = new Date(calYear, calMonth - 1, d - 1); // Sunday duty -> Saturday
+      }
+
+      if (anchor) {
+        fiveDayPeriods.add(iso(anchor.getFullYear(), anchor.getMonth() + 1, anchor.getDate()));
+      }
+    }
+    const fiveDayCount = fiveDayPeriods.size;
+
+    $('sumNights').textContent = String(nights);
+    $('sumFivedays').textContent = String(fiveDayCount);
+    if (nightCountSource === 'calendar') $('nightCount').value = String(nights);
+    $('fiveDaysCount').value = String(fiveDayCount);
+  }
+
+  function clearCurrentMonth(){
+    const dim = new Date(calYear, calMonth, 0).getDate();
+
+    // Remove every shift key belonging to the selected month.
+    // Also handle any legacy/non-standard date keys safely.
+    const monthPrefix = `${calYear}-${String(calMonth).padStart(2,'0')}-`;
+    Object.keys(shifts).forEach(key => {
+      if (key.startsWith(monthPrefix)) delete shifts[key];
+    });
+    for (let d=1; d<=dim; d++){
+      delete shifts[iso(calYear, calMonth, d)];
+    }
+
+    // Rebuild counts and persist the cleared calendar immediately.
+    updateCountsFromCalendar();
+    if (nightCountSource === 'calendar') $('nightCount').value = '0';
+    $('fiveDaysCount').value = '0';
+    renderCalendar();
+    compute();
+    saveState();
+  }
+
+  function copyCycle(){
+    const len = Number($('cycleLen').value || 5);
+    const months = Number($('copyRange').value || 1);
+
+    // read pattern from first len days of current month
+    const pattern = [];
+    for (let d=1; d<=len; d++){
+      pattern.push(shifts[iso(calYear, calMonth, d)] || '');
+    }
+    // Keep the cycle continuous across real calendar dates. Do not restart
+    // the pattern at the beginning of each month (months can have 28–31 days).
+    const rangeStart = new Date(calYear, calMonth - 1, 1);
+    for (let mi=0; mi<months; mi++){
+      const monthStart = new Date(calYear, calMonth - 1 + mi, 1);
+      const y = monthStart.getFullYear();
+      const m = monthStart.getMonth() + 1;
+      const dim = new Date(y, m, 0).getDate();
+      for (let d=1; d<=dim; d++){
+        const date = new Date(y, m - 1, d);
+        const dayOffset = Math.round((date.getTime() - rangeStart.getTime()) / 86400000);
+        const v = pattern[dayOffset % pattern.length];
+        const key = iso(y, m, d);
+        if (v){ shifts[key] = v; } else { delete shifts[key]; }
+      }
+    }
+    renderCalendar();
+    compute();
+  }
+
+  function saveState(){
+    try{
+      const state = {
+        selectedShift, calYear, calMonth, shifts,
+        insurance: $('insurance').value,
+        family: $('family').value,
+        kids: $('kids').value,
+        dependents: $('dependents') ? $('dependents').value : '0',
+        birthDate: $('birthDate') ? $('birthDate').value : '',
+        hireDate: $('hireDate').value,
+        preServiceMonths: $('preServiceMonths') ? $('preServiceMonths').value : '0',
+        borderYes: $('borderYes').value,
+        fiveDaysCount: $('fiveDaysCount').value,
+        fiveDaysRate: $('fiveDaysRate').value,
+        nightCount: $('nightCount').value,
+        nightCountSource,
+        nightRate: $('nightRate').value,
+        fiveYearsOn: $('fiveYearsOn').value,
+        fiveYearsAmount: $('fiveYearsAmount').value,
+        otherFixed: $('otherFixed').value,
+        cycleLen: $('cycleLen').value,
+        copyRange: $('copyRange').value
+      };
+      localStorage.setItem(LS, JSON.stringify(state));
+    } catch(e){}
+  }
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(LS);
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      selectedShift = s.selectedShift || 'P';
+      calYear = s.calYear || calYear;
+      calMonth = s.calMonth || calMonth;
+      shifts = s.shifts || {};
+      if (s.insurance != null) $('insurance').value = s.insurance;
+      if (s.family != null) $('family').value = s.family;
+      if (s.kids != null) $('kids').value = s.kids;
+      if (s.dependents != null && $('dependents')) $('dependents').value = s.dependents;
+      if (s.birthDate && $('birthDate')) $('birthDate').value = s.birthDate;
+      if (s.hireDate) $('hireDate').value = s.hireDate;
+      if (s.preServiceMonths != null && $('preServiceMonths')) $('preServiceMonths').value = s.preServiceMonths;
+      if (s.borderYes != null) $('borderYes').value = s.borderYes;
+      if (s.fiveDaysCount != null) $('fiveDaysCount').value = s.fiveDaysCount;
+      if (s.fiveDaysRate != null) $('fiveDaysRate').value = s.fiveDaysRate;
+      if (s.nightCount != null) $('nightCount').value = s.nightCount;
+      nightCountSource = s.nightCountSource === 'manual' ? 'manual' : 'calendar';
+      if (s.nightRate != null) $('nightRate').value = s.nightRate;
+      if (s.fiveYearsOn != null) $('fiveYearsOn').value = s.fiveYearsOn;
+      if (s.fiveYearsAmount != null) $('fiveYearsAmount').value = s.fiveYearsAmount;
+      if (s.otherFixed != null) $('otherFixed').value = s.otherFixed;
+      if (s.cycleLen != null) $('cycleLen').value = s.cycleLen;
+      if (s.copyRange != null) $('copyRange').value = s.copyRange;
+    } catch(e){}
+  }
+
+  function init(){
+    const now = new Date();
+    calYear = now.getFullYear();
+    calMonth = now.getMonth() + 1;
+    $('calcDate').value = todayISO(); // always today's date
+    if (!$('hireDate').value) $('hireDate').value = '2000-07-20';
+
+    loadState();
+    $('calcDate').value = todayISO(); // force today after loading
+
+    document.querySelectorAll('.shiftBtn[data-shift]').forEach(btn => {
+      btn.addEventListener('click', function(){
+        selectedShift = btn.dataset.shift;
+        setShiftButtons();
+        saveState();
+      });
+    });
+
+    $('prevMonth').addEventListener('click', function(){
+      calMonth -= 1;
+      if (calMonth < 1){ calMonth = 12; calYear -= 1; }
+      renderCalendar();
+    });
+    $('nextMonth').addEventListener('click', function(){
+      calMonth += 1;
+      if (calMonth > 12){ calMonth = 1; calYear += 1; }
+      renderCalendar();
+    });
+    $('copyBtn').addEventListener('click', copyCycle);
+    $('clearMonthBtn').addEventListener('click', clearCurrentMonth);
+
+    $('nightManualMode')?.addEventListener('click', useManualNightCount);
+    $('nightCalendarMode')?.addEventListener('click', useCalendarNightCount);
+    $('nightCount')?.addEventListener('input', function(event){
+      if (event.isTrusted) useManualNightCount();
+    });
+    $('nightCount')?.addEventListener('change', function(event){
+      if (event.isTrusted) useManualNightCount();
+    });
+
+    const resetBtn = $('resetStorageBtn');
+    if (resetBtn){ resetBtn.addEventListener('click', function(){ try{ localStorage.removeItem(LS); }catch(e){} location.reload(); }); }
+
+    document.querySelectorAll('input,select').forEach(el => {
+      el.addEventListener('input', function(){ compute(); saveState(); });
+      el.addEventListener('change', function(){ compute(); saveState(); });
+    });
+
+    renderCalendar();
+    updateNightSourceUI();
+    compute();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+
+
+
+  <script>
+  /* v46 — Ξεχωριστή μισθολογική / βαθμολογική υπηρεσία + δικαίωμα εγγραφής ΜΤΠΥ από μικτές τακτικές αποδοχές */
+  (() => {
+    const byId = (id) => document.getElementById(id);
+    const num = (value) => {
+      if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+      const n = parseFloat(String(value ?? '').replace(/\./g, '').replace(',', '.'));
+      return Number.isFinite(n) ? n : 0;
+    };
+    const money = (v) => Number(v || 0).toLocaleString('el-GR', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+    function monthsBetween(a, b) {
+      if (!a || !b) return 0;
+      const x = new Date(a + 'T00:00:00');
+      const y = new Date(b + 'T00:00:00');
+      if (isNaN(x) || isNaN(y) || y < x) return 0;
+      let m = (y.getFullYear() - x.getFullYear()) * 12 + (y.getMonth() - x.getMonth());
+      if (y.getDate() < x.getDate()) m--;
+      return Math.max(0, m);
+    }
+
+    function yearsText(months) {
+      const y = Math.floor(months / 12);
+      const m = months % 12;
+      return y + ' έτη' + (m ? ' ' + m + ' μήνες' : '');
+    }
+
+    function updateServiceInfo() {
+      const hire = byId('hireDate')?.value;
+      const calc = byId('calcDate')?.value || new Date().toISOString().slice(0,10);
+      const pre = Math.max(0, Math.floor(num(byId('preServiceMonths')?.value)));
+      const gradeMonths = monthsBetween(hire, calc);
+      const salaryMonths = gradeMonths + pre;
+      if (byId('gradeYears')) byId('gradeYears').value = yearsText(gradeMonths);
+      if (byId('salaryYears')) byId('salaryYears').value = yearsText(salaryMonths);
+    }
+
+    function updateMTPYEntry() {
+      const hire = byId('hireDate')?.value;
+      const calc = byId('calcDate')?.value || new Date().toISOString().slice(0,10);
+      const months = monthsBetween(hire, calc);
+      const active = months >= 0 && months < 12;
+      const previousAmount = byId('mtpyEntryAmt')?.textContent || '';
+      const previousDisplay = byId('mtpyEntryRow')?.style.display || 'none';
+      // Κράτηση νεοδιόριστου υπέρ ΜΤΠΥ: ένας μηνιαίος μισθός ακαθάριστων
+      // αποδοχών του πρώτου πλήρους μήνα, σε 12 ισόποσες δόσεις.
+      // Στην εφαρμογή η βάση είναι οι τακτικές μικτές αποδοχές:
+      // βασικός + επίδομα ιδιαίτερων καθηκόντων + τέκνα + παραμεθόριος.
+      // Νυχτερινά και πενθήμερα δεν προστίθενται στη βάση αυτή.
+      const base = num(byId('basePay')?.textContent);
+      const duty = num(byId('dutyPay')?.textContent);
+      const child = num(byId('childPay')?.textContent);
+      const border = byId('borderYes')?.value === 'yes' ? 130 : 0;
+      const firstMonthGross = base + duty + child + border;
+      const amount = active ? firstMonthGross / 12 : 0;
+      const row = byId('mtpyEntryRow');
+      const slipRow = byId('slipMtpyEntryRow');
+      if (row) row.style.display = active ? '' : 'none';
+      if (slipRow) slipRow.style.display = active ? '' : 'none';
+      if (byId('mtpyEntryAmt')) byId('mtpyEntryAmt').textContent = money(amount);
+      if (byId('slipMtpyEntry')) byId('slipMtpyEntry').textContent = money(amount);
+      // Ειδοποίηση μόνο αν άλλαξε πραγματικά η κράτηση, ώστε να μην
+      // δημιουργείται ατέρμονος κύκλος από τα εσωτερικά input/change events.
+      const currentDisplay = row ? row.style.display : 'none';
+      if (previousAmount !== money(amount) || previousDisplay !== currentDisplay) {
+        document.dispatchEvent(new Event('mtpy-entry-updated'));
+      }
+    }
+
+    function apply() {
+      updateServiceInfo();
+      // Η κύρια συνάρτηση compute() υπολογίζει τα σύνολα.
+      // Ενημερώνουμε εδώ μόνο την κράτηση ΜΤΠΥ νεοδιόριστου.
+      updateMTPYEntry();
+    }
+
+    window.addEventListener('load', () => {
+      document.addEventListener('mtpy-entry-updated', () => {
+        const trigger = byId('calcDate');
+        if (trigger) trigger.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+      document.addEventListener('input', () => setTimeout(apply, 20), true);
+      document.addEventListener('change', () => setTimeout(apply, 20), true);
+      document.addEventListener('click', () => setTimeout(apply, 30), true);
+      setTimeout(apply, 100);
+    });
+  })();
+  </script>
+
+  <script>
+    window.addEventListener('load', async () => {
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      if (!('serviceWorker' in navigator)) return;
+      try {
+        await navigator.serviceWorker.register('./service-worker.js', { scope: './' });
+        console.log('Service Worker registered');
+      } catch (err) {
+        console.log('Service Worker failed:', err);
+      }
+    });
+  </script>
+
+
+<script>
+(function () {
+  function syncInsuranceButtons() {
+    const selector = document.getElementById('insurance');
+    if (!selector) return;
+    document.querySelectorAll('.insurance-choice-btn').forEach(function (button) {
+      const selected = button.dataset.insurance === selector.value;
+      button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    const selector = document.getElementById('insurance');
+    if (!selector) return;
+    document.querySelectorAll('.insurance-choice-btn').forEach(function (button) {
+      button.addEventListener('click', function () {
+        selector.value = button.dataset.insurance;
+        selector.dispatchEvent(new Event('change', { bubbles: true }));
+        syncInsuranceButtons();
+      });
+    });
+    selector.addEventListener('change', syncInsuranceButtons);
+    syncInsuranceButtons();
+  });
+})();
+</script>
+
+</body>
+</html>
