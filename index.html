@@ -540,6 +540,9 @@ a{color:#99551f!important}
           <option value="12">Έτος</option>
         </select>
         <button id="copyBtn" type="button">Αντιγραφή κύκλου</button>
+        <button id="saveShiftsBackupBtn" type="button">Αποθήκευση βαρδιών</button>
+        <button id="restoreShiftsBackupBtn" type="button">Επαναφορά βαρδιών</button>
+        <input id="shiftsBackupFile" type="file" accept="application/json,.json" style="display:none">
         <button id="clearMonthBtn" type="button">Σβήσιμο μήνα</button>
       </div>
 
@@ -1284,6 +1287,59 @@ if ($('slipNet')) $('slipNet').textContent = fmt(gross - deds);
     } catch(e){}
   }
 
+  // Εξαγωγή/επαναφορά αντιγράφου ασφαλείας βαρδιών.
+  // Το αρχείο φυλάσσεται στη συσκευή και δεν επηρεάζεται από εκκαθάριση cookies.
+  function exportShiftsBackup(){
+    const backup = {
+      app: 'EF-MISHTHOLOGIO',
+      type: 'calendar-shifts-backup',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      shifts: shifts
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0,10);
+    a.href = url;
+    a.download = `vardies-imerologiou-${stamp}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    alert('Το αντίγραφο ασφαλείας των βαρδιών δημιουργήθηκε. Φύλαξέ το στη συσκευή σου.');
+  }
+
+  function importShiftsBackup(file){
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(){
+      try{
+        const data = JSON.parse(String(reader.result || '{}'));
+        const incoming = data && data.type === 'calendar-shifts-backup' ? data.shifts : data;
+        if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+          throw new Error('invalid backup');
+        }
+        const valid = {};
+        Object.keys(incoming).forEach(key => {
+          if (/^\\d{4}-\\d{2}-\\d{2}$/.test(key) &&
+              ['P','A','N','AD','R','PN'].includes(incoming[key])) valid[key] = incoming[key];
+        });
+        if (!Object.keys(valid).length && Object.keys(incoming).length) {
+          throw new Error('no valid shifts');
+        }
+        if (!confirm('Η επαναφορά θα αντικαταστήσει τις βάρδιες που υπάρχουν τώρα με αυτές του αρχείου. Να συνεχίσω;')) return;
+        shifts = valid;
+        saveState();
+        renderCalendar();
+        alert('Οι βάρδιες επαναφέρθηκαν με επιτυχία.');
+      } catch(e){
+        alert('Το αρχείο δεν είναι έγκυρο αντίγραφο βαρδιών.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
   function init(){
     const now = new Date();
     calYear = now.getFullYear();
@@ -1314,6 +1370,12 @@ if ($('slipNet')) $('slipNet').textContent = fmt(gross - deds);
     });
     $('copyBtn').addEventListener('click', copyCycle);
     $('clearMonthBtn').addEventListener('click', clearCurrentMonth);
+    $('saveShiftsBackupBtn')?.addEventListener('click', exportShiftsBackup);
+    $('restoreShiftsBackupBtn')?.addEventListener('click', () => $('shiftsBackupFile')?.click());
+    $('shiftsBackupFile')?.addEventListener('change', function(){
+      importShiftsBackup(this.files && this.files[0]);
+      this.value = '';
+    });
 
     $('nightManualMode')?.addEventListener('click', useManualNightCount);
     $('nightCalendarMode')?.addEventListener('click', useCalendarNightCount);
