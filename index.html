@@ -1322,14 +1322,14 @@ if ($('slipNet')) $('slipNet').textContent = fmt(gross - deds);
         }
         const valid = {};
         Object.keys(incoming).forEach(key => {
-          if (/^\\d{4}-\\d{2}-\\d{2}$/.test(key) &&
+          if (/^\d{4}-\d{2}-\d{2}$/.test(key) &&
               ['P','A','N','AD','R','PN'].includes(incoming[key])) valid[key] = incoming[key];
         });
-        if (!Object.keys(valid).length && Object.keys(incoming).length) {
+        if (!Object.keys(valid).length) {
           throw new Error('no valid shifts');
         }
         if (!confirm('Η επαναφορά θα αντικαταστήσει τις βάρδιες που υπάρχουν τώρα με αυτές του αρχείου. Να συνεχίσω;')) return;
-        shifts = valid;
+        shifts = {...shifts, ...valid};
         saveState();
         renderCalendar();
         alert('Οι βάρδιες επαναφέρθηκαν με επιτυχία.');
