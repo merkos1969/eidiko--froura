@@ -627,6 +627,9 @@ window.PAY_TABLE = {"ranges":[{"step":"1 (ΦΡΟΥΡΟΣ)","from":0.0,"to":3.0,"
   const $ = id => document.getElementById(id);
   const fmt = n => (Math.round((Number(n)||0)*100)/100).toFixed(2).replace('.', ',');
   const LS = 'eidiko_v22_state';
+  // Το ημερολόγιο βαρδιών αποθηκεύεται χωριστά από τις ρυθμίσεις.
+  // Έτσι ο μηδενισμός των λοιπών στοιχείων δεν διαγράφει τις βάρδιες.
+  const CALENDAR_LS = 'eidiko_v22_calendar_shifts';
 
   let selectedShift = 'P';
   let calYear, calMonth;
@@ -1235,6 +1238,9 @@ if ($('slipNet')) $('slipNet').textContent = fmt(gross - deds);
         cycleLen: $('cycleLen').value,
         copyRange: $('copyRange').value
       };
+      // Οι βάρδιες φυλάσσονται σε ανεξάρτητο κλειδί.
+      localStorage.setItem(CALENDAR_LS, JSON.stringify(shifts));
+      delete state.shifts;
       localStorage.setItem(LS, JSON.stringify(state));
     } catch(e){}
   }
@@ -1242,12 +1248,21 @@ if ($('slipNet')) $('slipNet').textContent = fmt(gross - deds);
   function loadState(){
     try{
       const raw = localStorage.getItem(LS);
-      if (!raw) return;
+      if (!raw) {
+        const savedCalendar = localStorage.getItem(CALENDAR_LS);
+        if (savedCalendar) shifts = JSON.parse(savedCalendar);
+        return;
+      }
       const s = JSON.parse(raw);
       selectedShift = s.selectedShift || 'P';
       calYear = s.calYear || calYear;
       calMonth = s.calMonth || calMonth;
-      shifts = s.shifts || {};
+      // Συμβατότητα με παλαιότερη αποθήκευση: μεταφέρουμε τις υπάρχουσες βάρδιες.
+      const savedCalendar = localStorage.getItem(CALENDAR_LS);
+      shifts = savedCalendar ? JSON.parse(savedCalendar) : (s.shifts || {});
+      if (!savedCalendar && s.shifts) {
+        localStorage.setItem(CALENDAR_LS, JSON.stringify(shifts));
+      }
       if (s.insurance != null) $('insurance').value = s.insurance;
       if (s.family != null) $('family').value = s.family;
       if (s.kids != null) $('kids').value = s.kids;
@@ -1310,7 +1325,7 @@ if ($('slipNet')) $('slipNet').textContent = fmt(gross - deds);
     });
 
     const resetBtn = $('resetStorageBtn');
-    if (resetBtn){ resetBtn.addEventListener('click', function(){ try{ localStorage.removeItem(LS); }catch(e){} location.reload(); }); }
+    if (resetBtn){ resetBtn.addEventListener('click', function(){ try{ localStorage.removeItem(LS); /* Διατηρούμε σκόπιμα το CALENDAR_LS. */ }catch(e){} location.reload(); }); }
 
     document.querySelectorAll('input,select').forEach(el => {
       el.addEventListener('input', function(){ compute(); saveState(); });
